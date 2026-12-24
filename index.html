@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ѕαмкιєℓ.∂єν Wrapped 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+:root{--lime:#E8FF47}
+#bar{position:fixed;top:0;left:0;height:4px;background:var(--lime);z-index:9;transition:width .4s}
+.slide{position:absolute;inset:0;display:none;padding:7vh 7vw;flex-direction:column;justify-content:center}
+.slide.on{display:flex;animation:in .6s cubic-bezier(.2,.9,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.98)}to{opacity:1}}
+.k{color:var(--lime);letter-spacing:.25em;text-transform:uppercase;font-size:12px;font-weight:800}
+h1{font-size:clamp(44px,9vw,110px);line-height:.92;margin:16px 0;letter-spacing:-.04em}
+.big{font-size:clamp(70px,14vw,180px);font-weight:900;color:var(--lime);line-height:.9}
+p{font-size:clamp(18px,2.5vw,28px);color:#ddd;max-width:760px;line-height:1.4}
+.row{display:flex;gap:14px;flex-wrap:wrap}.card{background:#161616;border:1px solid #2a2a2a;border-radius:20px;padding:20px;min-width:180px;flex:1}
+.card b{font-size:36px;color:var(--lime);display:block}
+button{background:var(--lime);color:#000;border:0;padding:14px 22px;border-radius:999px;font-weight:900;cursor:pointer;font-size:16px}
+button.ghost{background:#222;color:#fff}
+#nav{position:fixed;bottom:22px;left:7vw;right:7vw;display:flex;justify-content:space-between;z-index:9}
+#music{position:fixed;top:18px;right:18px;z-index:10}
+ol{font-size:clamp(16px,2.2vw,24px);line-height:1.7;padding-left:28px}ol b{color:var(--lime)}
+input{width:100%;padding:18px;border-radius:16px;border:1px solid #333;background:#161616;color:#fff;font-size:20px}
+#results{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:32vh;overflow:auto}
+#results button{text-align:left;background:#1c1c1c;color:#fff}
+.bars{display:flex;align-items:end;gap:4px;height:180px}.bars i{flex:1;background:var(--lime);border-radius:4px 4px 0 0;min-height:3px;opacity:.9}
+.emoji{font-size:clamp(40px,8vw,90px)}
+canvas{display:none}
+@media(max-width:700px){.slide{padding:6vh 6vw 110px}}
+</style></head><body>
+<div id="bar"></div><button id="music" class="ghost">▶ music</button><main id="app"></main>
+<div id="nav"><button class="ghost" id="prev">← back</button><button id="next">next →</button></div>
+<canvas id="cv" width="1080" height="1350"></canvas>
+<script>
+let S,i=0,slides=[];
+const fmt=n=>n.toLocaleString();
+fetch('stats.json').then(r=>r.json()).then(s=>{S=s;build();show(0)});
+function slide(k,title,body){return `<section class="slide"><div class="k">${k}</div><h1>${title}</h1>${body}</section>`}
+function build(){
+ const top=S.top.filter(m=>m.name!=='Meta AI');
+ slides=[
+  slide('ѕαмкιєℓ.∂єν · wrapped 2026','your year<br>in the group.',`<p>${S.start} → ${S.end}. tap next. turn music on.</p>`),
+  slide('the volume',`<span class="big">${fmt(S.total)}</span>`,`<p>messages from <b>${S.members}</b> members across <b>${S.activeDays}</b> active days.</p>`),
+  slide('peak chaos',`${S.peakDay[0]}`,`<p><span class="big">${fmt(S.peakDay[1])}</span><br>messages in one day. peak hour: <b>${S.peakHour[0]}:00</b> with ${fmt(S.peakHour[1])} messages.</p><div class="bars">${S.hours.map(h=>`<i style="height:${Math.max(3,h/S.peakHour[1]*100)}%"></i>`).join('')}</div>`),
+  slide('top chatters','the loudest<br>in the room.',`<ol>${top.slice(0,7).map(m=>`<li>${m.name} <b>${fmt(m.count)}</b></li>`).join('')}</ol><p>Meta AI sent ${fmt(S.top.find(m=>m.name==='Meta AI')?.count||0)} too. excluded, obviously.</p>`),
+  slide('the language','dey. don.<br>make we ship.',`<p>top words: ${S.topWords.slice(0,10).map(w=>`<b>${w[0]}</b> ${fmt(w[1])}`).join(' · ')}</p><div class="emoji">${S.topEmojis.slice(0,6).map(e=>e[0]).join(' ')}</div><p>${S.topEmojis[0][0]} alone: ${fmt(S.topEmojis[0][1])} times.</p>`),
+  slide('media department','stickers<br>were currency.',`<div class="row"><div class="card"><b>${fmt(S.media)}</b>media</div><div class="card"><b>${fmt(S.stickers)}</b>stickers</div><div class="card"><b>${fmt(S.links)}</b>links shared</div></div>`),
+  slide('awards','night owls<br>& media kings.',`<div class="row"><div class="card">🌚 night owl<b style="font-size:22px">${S.nightOwls[0].name}</b>${S.nightOwls[0].night} msgs before 5am</div><div class="card">📸 media king<b style="font-size:22px">${S.mediaKings[0].name}</b>${S.mediaKings[0].media} media</div><div class="card">🏆 most consistent<b style="font-size:22px">${[...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].name}</b>${[...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].activeDays} active days</div></div>`),
+  slide('leaderboard arena','top 15.',`<ol>${top.slice(0,15).map(m=>`<li>${m.name} <b>${fmt(m.count)}</b> · ${m.activeDays} days</li>`).join('')}</ol>`),
+  `<section class="slide"><div class="k">personal recap</div><h1>find yourself.</h1><input id="q" placeholder="type your name or last 4 digits"><div id="results"></div><div id="me"></div></section>`,
+  slide('2027','ship louder.',`<p>ѕαмкιєℓ.∂єν · software with intention.</p>`)
+ ];
+ document.getElementById('app').innerHTML=slides.join('');
+ document.getElementById('q').addEventListener('input',e=>{
+   const q=e.target.value.toLowerCase().trim(); const box=document.getElementById('results');
+   if(q.length<2){box.innerHTML='';return}
+   box.innerHTML=S.membersList.filter(m=>m.name.toLowerCase().includes(q)).slice(0,8).map(m=>`<button onclick="me('${m.name.replace(/'/g,"\\'")}')">${m.name} · ${fmt(m.count)} msgs</button>`).join('')||'<p>no match. try last 4 digits.</p>';
+ });
+}
+function me(name){const m=S.membersList.find(x=>x.name===name);const rank=S.membersList.indexOf(m)+1;
+ document.getElementById('me').innerHTML=`<div class="card" style="margin-top:16px"><div class="k">your wrapped</div><h2 style="font-size:36px;margin:8px 0">${m.name}</h2><p>#${rank} · ${fmt(m.count)} messages · ${m.activeDays} active days · peak ${m.peakHour}:00 · ${m.media} media · ${m.night} night msgs</p><button onclick="downloadCard('${m.name.replace(/'/g,"\\'")}',${rank})">download my card</button></div>`;}
+function downloadCard(name,rank){const m=S.membersList.find(x=>x.name===name);const c=document.getElementById('cv'),x=c.getContext('2d');
+ x.fillStyle='#0a0a0a';x.fillRect(0,0,1080,1350);x.fillStyle='#E8FF47';x.font='900 54px Arial';x.fillText('ѕαмкιєℓ.∂єν WRAPPED',70,130);
+ x.fillStyle='#fff';x.font='900 92px Arial';x.fillText(name.slice(0,18),70,300);x.font='700 52px Arial';
+ [`#${rank} in the group`,`${fmt(m.count)} messages`,`${m.activeDays} active days`,`peak hour ${m.peakHour}:00`,`${m.media} media sent`].forEach((t,j)=>x.fillText(t,70,470+j*110));
+ x.fillStyle='#E8FF47';x.font='900 44px Arial';x.fillText('ship louder. 2027',70,1220);
+ const a=document.createElement('a');a.download='samkiel-wrapped.png';a.href=c.toDataURL('image/png');a.click();}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));document.querySelectorAll('.slide').forEach((e,j)=>e.classList.toggle('on',j===i));
+ document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+ document.getElementById('next').textContent=i===slides.length-1?'restart ↺':'next →';}
+document.getElementById('next').onclick=()=>show(i===slides.length-1?0:i+1);
+document.getElementById('prev').onclick=()=>show(i-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+// WebAudio beat
+let ctx,timer,playing=false,step=0;
+document.getElementById('music').onclick=e=>{
+ if(!ctx)ctx=new (AudioContext||webkitAudioContext)();
+ playing=!playing;e.target.textContent=playing?'❚❚ music':'▶ music';
+ if(playing){timer=setInterval(()=>{const t=ctx.currentTime;const notes=[110,110,165,98,110,110,196,147];
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=notes[step%8];
+  g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.24);
+  if(step%2===0){const o2=ctx.createOscillator(),g2=ctx.createGain();o2.frequency.setValueAtTime(120,t);o2.frequency.exponentialRampToValueAtTime(40,t+.15);g2.gain.setValueAtTime(.35,t);g2.gain.exponentialRampToValueAtTime(.001,t+.16);o2.connect(g2).connect(ctx.destination);o2.start(t);o2.stop(t+.17)}
+  step++},240)}else clearInterval(timer);
+};
+</script></body></html>
