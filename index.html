@@ -34,12 +34,18 @@ input{width:100%;border:0;border-radius:16px;padding:16px;font:900 17px Archivo;
 .rain{position:absolute;top:-40px;font-size:28px;animation:fall linear forwards;z-index:3}@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
 .bars2{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:26px}.bars2 i{flex:1;background:#fff;border-radius:8px 8px 0 0;min-height:5px;animation:grow .8s both}@keyframes grow{from{height:0}}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.chip{background:#fff;color:#160033;border-radius:99px;padding:10px 14px;font-weight:900}
+.join{display:block;text-align:center;text-decoration:none;background:#25d366;color:#062b16;border-radius:99px;padding:16px 20px;font:900 17px Archivo;margin-top:14px;box-shadow:6px 6px 0 rgba(0,0,0,.3)}
+.confetti{position:absolute;top:-20px;width:10px;height:16px;z-index:4;animation:fall linear forwards;border-radius:3px}
+.count{display:flex;gap:10px;margin-top:20px}.count div{flex:1;background:rgba(0,0,0,.28);border-radius:16px;padding:14px 6px;text-align:center;font-weight:900}.count span{display:block;font-family:'Archivo Black';font-size:34px}
 @media(max-height:650px){.slide{padding-top:48px}h2{font-size:42px}.big{font-size:64px}}
 </style></head><body><main id="app"><div id="bars"></div><div id="slides"></div>
 <button class="nav l" aria-label="Previous"></button><button class="nav r" aria-label="Next"></button>
 <div id="hint">Tap to continue →</div><button id="music">🔊 Sound on</button></main>
 <script>
 const fmt=n=>n.toLocaleString('en-US');
+const CHANNEL='https://whatsapp.com/channel/0029VbAhWo3C6Zvf2t4Rne0h';
+const RENAMES={'Samkiel':'Rich Dev','Eke (¤_¤)':'samkiel · +234 ••• 7158','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};
+function renameAll(o){if(Array.isArray(o))o.forEach(renameAll);else if(o&&typeof o==='object'){if(o.name&&RENAMES[o.name])o.name=RENAMES[o.name];Object.values(o).forEach(renameAll)}}
 let S,idx=0,timer;
 const slidesEl=document.getElementById('slides'),barsEl=document.getElementById('bars');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -61,9 +67,20 @@ function build(){
   {bg:'linear-gradient(160deg,#007a4d,#ffb300)',html:`<p class="k">Awards night</p><h2>And the<br>winners are…</h2><div class="chips">
     <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)}</span><span class="chip">📸 Media king: ${esc(S.mediaKings[0].name)}</span>
     <span class="chip">📚 Longest talker: ${esc(S.longest[0].name)}</span><span class="chip">🗣️ Word of the year: “dey” ×${fmt(S.topWords[0][1])}</span></div>`},
+  {bg:'linear-gradient(160deg,#ffb300,#007a4d)',rain:['🏆','🔥','😂'],html:`<p class="k">Top moments</p><h2>Moments<br>that carried</h2><div class="chips">
+    <span class="chip">😂 Funniest / loudest day: 20 Dec · ${fmt(S.peakDay[1])} msgs</span>
+    <span class="chip">🔥 Longest run: ${esc([...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].name)} · ${[...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].activeDays} active days</span>
+    <span class="chip">🎭 Sticker & media king: ${esc(S.mediaKings[0].name)} · ${fmt(S.mediaKings[0].media)} media</span>
+    <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)} · ${S.nightOwls[0].night} night msgs</span>
+    <span class="chip">📅 Loudest weekday: ${S.weekdays[0][0]}</span></div>`},
   {bg:'linear-gradient(160deg,#12002e,#ff2e88)',personal:true,html:`<p class="k">Your turn</p><h2>Find your<br>Wrapped</h2><p class="sub">Search your name or last 4 digits.</p>
-    <input id="q" placeholder="e.g. Samkiel or 6920" autocomplete="off"><button class="btn" id="go">Show my recap</button><div id="out"></div>`},
-  {bg:'linear-gradient(160deg,#ff2e88,#5b00d6)',rain:['🔥','😂','🎉','💜'],html:`<p class="k">That's a wrap</p><h1>See you<br>in 2027</h1><div class="bubble">same group, louder energy 🔥</div><p class="sub">ѕαмкιєℓ.∂єν — recap.samkiel.cv</p><button class="btn" onclick="go(0)">↺ Replay</button>`}
+    <input id="q" placeholder="e.g. Rich Dev, samkiel or 6920" autocomplete="off"><button class="btn" id="go">Show my recap</button><div id="out"></div>`},
+  {bg:'linear-gradient(160deg,#ff2e88,#5b00d6)',rain:['🔥','😂','🎉','💜'],confetti:true,final:true,html:`<p class="k">That's a wrap</p><h1>See you<br>in 2027</h1><div class="bubble">same group, louder energy 🔥</div>
+   <div class="count"><div><span id="cd-d">–</span>days</div><div><span id="cd-h">–</span>hours</div><div><span id="cd-m">–</span>mins</div></div>
+   <p class="sub">2027 Wrapped loading… bigger group, bigger chaos.</p>
+   <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community on WhatsApp</a>
+   <button class="btn" onclick="go(0)">↺ Replay</button>
+   <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.samkiel.cv · made with love & Afrobeat 🎶</p>`}
  ];
  slidesEl.innerHTML=defs.map(d=>`<section class="slide" style="background:${d.bg}">${d.html}</section>`).join('');
  barsEl.innerHTML=defs.map(()=>'<i><b></b></i>').join('');
@@ -80,10 +97,14 @@ function go(n){
  [...barsEl.children].forEach((b,i)=>{b.className=i<idx?'done':i===idx?'cur':'';b.innerHTML='<b></b>'});
  slides[idx].querySelectorAll('[data-count]').forEach(el=>count(el,+el.dataset.count));
  if(window._defs[idx].rain)rain(slides[idx],window._defs[idx].rain);
+ if(window._defs[idx].confetti)confetti(slides[idx]);
+ if(window._defs[idx].final)countdown();
  if(window._defs[idx].personal)wirePersonal();
  clearTimeout(timer);if(idx<slides.length-1&&!window._defs[idx].personal)timer=setTimeout(()=>go(idx+1),7000);
  document.getElementById('hint').textContent=idx===slides.length-1?'The end 💜':'Tap to continue →';
 }
+function confetti(host){const cols=['#ff2e88','#ffb300','#00c853','#fff','#5b00d6','#25d366'];for(let i=0;i<90;i++){let s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*98+'%';s.style.background=cols[i%cols.length];s.style.animationDuration=(2.2+Math.random()*2.6)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';s.style.transform='rotate('+Math.random()*360+'deg)';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
+let cdTimer;function countdown(){clearInterval(cdTimer);const tick=()=>{let diff=Math.max(0,new Date('2027-01-01T00:00:00+01:00')-Date.now());let d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60;const set=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};set('cd-d',d);set('cd-h',h);set('cd-m',m)};tick();cdTimer=setInterval(tick,30000)}
 function wirePersonal(){
  const q=document.getElementById('q'),out=document.getElementById('out');if(!q||q._w)return;q._w=1;
  const run=()=>{const v=q.value.trim().toLowerCase();if(!v)return;
@@ -95,7 +116,9 @@ function wirePersonal(){
    <div class="grid"><div><span>${p.activeDays}</span>active days</div><div><span>${p.media}</span>media sent</div>
    <div><span>${fmt(p.words)}</span>words typed</div><div><span>${p.peakHour}:00</span>peak hour</div></div>
    <p style="margin-top:12px;font-weight:900">recap.samkiel.cv</p></div>
-   <button class="btn" id="dl">⬇ Download share card</button>`;
+   <button class="btn" id="dl">⬇ Download share card</button>
+   <a class="join" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('My ѕαмкιєℓ.∂єν 2026 Wrapped: '+fmt(p.count)+' messages, rank #'+rank+' 🔥 Check yours: https://recap.samkiel.cv')}">💬 Share on WhatsApp / Status</a>
+   <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community</a>`;
   document.getElementById('dl').onclick=()=>download(p,rank,pct);};
  document.getElementById('go').onclick=run;q.onkeydown=e=>{if(e.key==='Enter')run()};
 }
@@ -132,5 +155,5 @@ startMusic(true);
 musicBtn.onclick=function(){ensureAudio();
  if(playing&&MG.gain.value>0){userOff=true;playing=false;MG.gain.value=0;clearInterval(timerID);this.textContent='▶ Sound off'}
  else{userOff=false;startMusic(true);this.textContent='⏸ Sound on'}};
-fetch('stats.json').then(r=>r.json()).then(d=>{S=d;build()});
+fetch('stats.json').then(r=>r.json()).then(d=>{renameAll(d);S=d;build()});
 </script></body></html>
