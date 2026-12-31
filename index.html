@@ -10,7 +10,7 @@
 .slide::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:22px 22px;opacity:.35;pointer-events:none}
 .slide>*{position:relative;z-index:2}
 .k{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.85;max-width:100%;overflow:visible;white-space:normal;overflow-wrap:break-word;padding-right:.2em;line-height:1.6}
-.k.brand{font-size:clamp(11px,3.6vw,13px);letter-spacing:.06em;font-family:Inter,"Noto Sans",system-ui,sans-serif;padding-right:.4em;overflow:visible}
+.k.brand{text-transform:none;font-size:clamp(11px,3.6vw,13px);letter-spacing:.06em;font-family:Inter,"Noto Sans",system-ui,sans-serif;padding-right:.4em;overflow:visible}
 h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:.92;text-transform:uppercase;letter-spacing:-.02em}
 h1{font-size:clamp(52px,15vw,84px)}h2{font-size:clamp(40px,12vw,68px)}
 .big{font-family:"Space Grotesk";font-size:clamp(64px,20vw,110px);line-height:.9}
@@ -72,7 +72,7 @@ body.paused #paused{display:block}
 .slide>.songbg .n{position:absolute;right:2px;bottom:64px;font-size:44px;color:rgba(255,255,255,.16);animation:drift 10s ease-in-out infinite alternate}
 @keyframes songwave{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){.slide>.bgpattern span,.slide>.songbg .wave i,.slide>.songbg .n{animation:none!important}}
-@media(max-width:520px){.slide{padding:56px 20px 88px}h1{font-size:clamp(42px,13vw,62px)}h2{font-size:clamp(36px,11vw,56px)}.big{font-size:clamp(54px,17vw,92px)}.sub{font-size:17px;max-width:100%}.bubble{max-width:94%}.k.brand{font-size:12px;letter-spacing:.06em}}
+@media(max-width:520px){.slide{padding:56px 20px 88px}h1{font-size:clamp(42px,13vw,62px)}h2{font-size:clamp(36px,11vw,56px)}.big{font-size:clamp(54px,17vw,92px)}.sub{font-size:17px;max-width:100%}.bubble{max-width:94%}.k.brand{text-transform:none;font-size:12px;letter-spacing:.06em}}
 </style></head><body><main id="app"><div id="codebg" aria-hidden="true"></div><div id="bars"></div><div id="paused">⏸ PAUSED</div><div id="slides"></div>
 <button class="nav l" aria-label="Previous"></button><button class="nav r" aria-label="Next"></button>
 <div id="hint">Tap to continue →</div><button id="music" aria-label="Play music" aria-pressed="false" title="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></main>
