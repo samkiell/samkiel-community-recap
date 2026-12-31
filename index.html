@@ -412,7 +412,7 @@ function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)tr
  history.replaceState(null,'','/u/'+p.slug);
  out.innerHTML=`${fromLink?`<div class="bubble">This is ${esc(p.name)} recap. In the community? <button class="btn" style="margin-top:8px" onclick="document.getElementById('q').focus();document.getElementById('q').scrollIntoView()">Check your own ↓</button></div>`:''}
   <div class="card" id="pcard"><p class="k" style="color:#5b00d6">ѕαмкιєℓ.∂єν Wrapped</p><h2 class="pname">${esc(p.name)}</h2>
-   <div class="big">${fmt(p.count)}</div><b>messages · rank #${rank} · top ${pct}%</b><p class="roast">${pct<=5?'chronically online, respectfully 😂':pct<=40?'solid group-chat citizen 🔥':'rare sighting, almost endangered 🌚'}</p>
+   <div class="big">${fmt(p.count)}</div><b>messages · rank #${rank} · top ${pct}%</b><p class="roast">${pct<=1?'chronically online, respectfully 😂':pct<=5?'main character energy 🔥':pct<=10?'loud and proud 📢':pct<=25?'solid group-chat citizen 💪':pct<=50?'quiet contributor 👀':pct<=75?'rare sighting, almost endangered 🌚':'ghost mode 👻'}</p>
    <div class="grid"><div><span>${p.activeDays}</span>active days</div><div><span>${p.media}</span>media sent</div>
    <div><span>${fmt(p.words)}</span>words typed</div><div><span>${fmtHour(p.peakHour)}</span>peak hour</div></div>
    <p class="plink">recap.ѕαмкιєℓ.∂єν/u/${p.slug}</p></div>
