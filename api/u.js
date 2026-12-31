@@ -4,13 +4,17 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 module.exports=(req,res)=>{
  const slug=String((req.query&&req.query.slug)||'').toLowerCase();
  const old=slug.match(/^user-(\d{4})$/); if(old){res.setHeader('location','/u/'+old[1]);return res.status(308).send('')}
- if(slug==='4825'){res.setHeader('location','/u/richdev');return res.status(308).send('')}
+ if(['4825','samuel-ezekiel'].includes(slug)){res.setHeader('location','/u/richdev');return res.status(308).send('')}
+ if(['6920','pac-man'].includes(slug)){res.setHeader('location','/u/pacman');return res.status(308).send('')}
+ if(slug==='cyber-active'){res.setHeader('location','/u/cyberactive');return res.status(308).send('')}
+ if(slug==='emerald-2'){res.setHeader('location','/u/emerald');return res.status(308).send('')}
+ if(slug==='44th-being'){res.setHeader('location','/u/44th-studio');return res.status(308).send('')}
  if(slug==='7494'){res.setHeader('location','/u/fwesh');return res.status(308).send('')}
- if(['eke','samkiel-2','samkiel-3','samuel-ezekiel','7158'].includes(slug)){res.setHeader('location','/u/samkiel');return res.status(308).send('')}
+ if(['eke','samkiel-2','samkiel-3','7158','samkiel-dev'].includes(slug)){res.setHeader('location','/u/samkiel');return res.status(308).send('')}
  if(false){res.setHeader('location','/u/samkiel');return res.status(308).send('')}
  let html=fs.readFileSync(path.join(process.cwd(),'index.html'),'utf8');
  let stats; try{stats=JSON.parse(fs.readFileSync(path.join(process.cwd(),'stats.json'),'utf8'))}catch{stats={membersList:[],members:565}}
- const REN={'Samkiel':'rich dev','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};const SLUGS={'Samkiel':'richdev','Eke (¤_¤)':'samkiel'};const disp=n=>REN[n]||(String(n).startsWith('fwesh')?'fwesh':(String(n).match(/^\+\d{3}\D*(\d{4})$/)||[])[1]||String(n).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,''));const seen={}; stats.membersList.forEach((m,i)=>{let b=SLUGS[m.name]||slugify(m.name),k=b,j=2;while(seen[k])k=b+'-'+(j++);seen[k]=1;m.slug=k;m.rank=i+1;m.name=disp(m.name)});
+ const REN={'Samkiel':'rich dev','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel','Pac Man▪️':'Pac Man','Cyberactive😈':'Cyberactive','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'Emerald'};const SLUGS={'Samkiel':'richdev','Eke (¤_¤)':'samkiel','Pac Man▪️':'pacman','Cyberactive😈':'cyberactive','Emerald':'emerald','44th-studio':'44th-studio'};const disp=n=>REN[n]||(String(n).startsWith('fwesh')?'fwesh':(String(n).match(/^\+\d{3}\D*(\d{4})$/)||[])[1]||String(n).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,''));const seen={}; stats.membersList.forEach((m,i)=>{let b=SLUGS[m.name]||slugify(m.name),k=b,j=2;while(seen[k])k=b+'-'+(j++);seen[k]=1;m.slug=k;m.rank=i+1;m.name=disp(m.name)});
  const p=stats.membersList.find(m=>m.slug===slug);
  if(p){
   const title=`${p.name} · samkiel.dev Wrapped 2026`;

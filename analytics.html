@@ -59,19 +59,20 @@ tabUsage.onclick=()=>{usage.style.display='';community.style.display='none';tabU
 tabCommunity.onclick=()=>{usage.style.display='none';community.style.display='';tabCommunity.style.background='#ff2e88';tabUsage.style.background='#ffffff22'};
 
 const fmt=n=>Number(n).toLocaleString('en-NG');
+const fmtHour=h=>(((Number(h)%24)+11)%12+1)+((Number(h)%24)>=12?'pm':'am');
 function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
 let S;
-const REN={'Samkiel':'rich dev','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};const SLUGS={'Samkiel':'richdev','Eke (¤_¤)':'samkiel'};const disp=n=>REN[n]||(String(n).startsWith('fwesh')?'fwesh':(String(n).match(/^\+\d{3}\D*(\d{4})$/)||[])[1]||String(n).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,''));fetch('/stats.json').then(r=>r.json()).then(d=>{S=d;let seen={};d.membersList.forEach(m=>{let b=SLUGS[m.name]||slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+(REN[m.name]||'')+' '+k+(k==='fwesh'?' 7494 fresh':k==='samkiel'?' eke samkiel ѕαмкιєℓ ezekiel samuel 7158':k==='richdev'?' rich dev 4825':'' )).toLowerCase();m.name=disp(m.name)});d.nightOwls.forEach(m=>m.name=disp(m.name));d.mediaKings.forEach(m=>m.name=disp(m.name));
+const REN={'Samkiel':'rich dev','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel','Pac Man▪️':'Pac Man','Cyberactive😈':'Cyberactive','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'Emerald'};const SLUGS={'Samkiel':'richdev','Eke (¤_¤)':'samkiel','Pac Man▪️':'pacman','Cyberactive😈':'cyberactive','Emerald':'emerald','44th-studio':'44th-studio'};const disp=n=>REN[n]||(String(n).startsWith('fwesh')?'fwesh':(String(n).match(/^\+\d{3}\D*(\d{4})$/)||[])[1]||String(n).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,''));fetch('/stats.json').then(r=>r.json()).then(d=>{S=d;let seen={};d.membersList.forEach(m=>{let b=SLUGS[m.name]||slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+(REN[m.name]||'')+' '+k+(k==='fwesh'?' 7494 fresh':k==='samkiel'?' eke samkiel ѕαмкιєℓ 7158 samkiel.dev':k==='richdev'?' rich dev 4825 samuel ezekiel':k==='pacman'?' pac man 6920':k==='cyberactive'?' cyber active':k==='emerald'?' emerald':k==='44th-studio'?' 44th being 44th_being':'' )).toLowerCase();m.name=disp(m.name)});d.nightOwls.forEach(m=>m.name=disp(m.name));d.mediaKings.forEach(m=>m.name=disp(m.name));
 const words=d.membersList.reduce((a,m)=>a+m.words,0);
 range.textContent=`${d.start} to ${d.end} · peak day ${d.peakDay[0]} (${fmt(d.peakDay[1])} messages)`;
-kpis.innerHTML=[['Messages',d.total,'all time'],['Members',d.members,'people in chat'],['Active days',d.activeDays,'days with messages'],['Words tracked',words,'top 250 members'],['Media',d.media,'photos and videos'],['Stickers',d.stickers,''],['Voice notes',d.voice,''],['Links',d.links,'shared'],['Deleted',d.deleted,'messages'],['Peak hour',((d.peakHour[0]+11)%12+1)+(d.peakHour[0]>=12?'pm':'am'),fmt(d.peakHour[1])+' messages'],['Peak month','Dec 2026',fmt(d.peakMonth[1])+' messages'],['Avg / active day',Math.round(d.total/d.activeDays),'messages']]
+kpis.innerHTML=[['Messages',d.total,'all time'],['Members',d.members,'people in chat'],['Active days',d.activeDays,'days with messages'],['Words tracked',words,'top 250 members'],['Media',d.media,'photos and videos'],['Stickers',d.stickers,''],['Voice notes',d.voice,''],['Links',d.links,'shared'],['Deleted',d.deleted,'messages'],['Peak hour',fmtHour(d.peakHour[0]),fmt(d.peakHour[1])+' messages'],['Peak month','Dec 2026',fmt(d.peakMonth[1])+' messages'],['Avg / active day',Math.round(d.total/d.activeDays),'messages']]
 .map(x=>`<div class="card"><div class="k">${x[0]}</div><div class="v">${typeof x[1]==='number'?fmt(x[1]):x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
 const bars=(el,rows)=>{let mx=Math.max(...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${Math.max(2,r[1]/mx*100)}%"></div></div><b>${fmt(r[1])}</b></div>`).join('')};
 const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 bars(months,d.months.filter(m=>m[1]>10).map(m=>[mn[+m[0].slice(5)-1]+' '+m[0].slice(2,4),m[1]]));
 bars(weekdays,d.weekdays);
 let hm=Math.max(...d.hours);
-hours.innerHTML=d.hours.map((v,h)=>`<div class="cell" style="background:rgba(255,46,136,${.12+v/hm*.88})" title="${h}:00, ${fmt(v)}">${((h+11)%12+1)+(h>=12?'pm':'am')}<b>${fmt(v)}</b></div>`).join('');
+hours.innerHTML=d.hours.map((v,h)=>`<div class="cell" style="background:rgba(255,46,136,${.12+v/hm*.88})" title="${fmtHour(h)}, ${fmt(v)}">${fmtHour(h)}<b>${fmt(v)}</b></div>`).join('');
 document.getElementById('top20').innerHTML='<tr><th>#</th><th>Member</th><th>Msgs</th><th>Days</th><th>Words</th><th>Media</th></tr>'+d.membersList.slice(0,20).map((m,i)=>`<tr><td>${i+1}</td><td><a href="/u/${m.slug}">${m.name}</a></td><td>${fmt(m.count)}</td><td>${m.activeDays}</td><td>${fmt(m.words)}</td><td>${fmt(m.media)}</td></tr>`).join('');
 owls.innerHTML=d.nightOwls.map(m=>`<li>${m.name}, ${fmt(m.night)} night messages</li>`).join('');
 media.innerHTML=d.mediaKings.map(m=>`<li>${m.name}, ${fmt(m.media)} media</li>`).join('');
@@ -80,7 +81,7 @@ emojis.innerHTML=d.topEmojis.map(w=>`<span class="chip">${w[0]} ${fmt(w[1])}</sp
 });
 q.oninput=()=>{let v=q.value.trim().toLowerCase();if(!S||v.length<2){hits.innerHTML='';return}
 hits.innerHTML=S.membersList.filter(m=>m.name.toLowerCase().includes(v)||(m.search||'').includes(v)).slice(0,8).map(m=>`<a href="/u/${m.slug}">${m.name} · ${fmt(m.count)} messages →</a>`).join('')||'<p class="sub">No match.</p>'};
-csv.onclick=()=>{if(!S)return;let rows=[['rank','name','slug','messages','active_days','words','media','night','peak_hour','first','last'],...S.membersList.map((m,i)=>[i+1,m.name,m.slug,m.count,m.activeDays,m.words,m.media,m.night,m.peakHour,m.first,m.last])];
+csv.onclick=()=>{if(!S)return;let rows=[['rank','name','slug','messages','active_days','words','media','night','peak_hour','first','last'],...S.membersList.map((m,i)=>[i+1,m.name,m.slug,m.count,m.activeDays,m.words,m.media,m.night,fmtHour(m.peakHour),m.first,m.last])];
 let blob=new Blob([rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});
 let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='samkiel-recap-analytics.csv';a.click()};
 </script></body></html>

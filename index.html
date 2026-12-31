@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-fwesh-merge">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-identity-merges">
 <!--SOCIAL-META-START--><title>ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="25,465 messages. 565 people. One community. Your 2026 Wrapped. Check your recap."><link rel="canonical" href="https://recap.samkiel.dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:locale" content="en_US"><meta property="og:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="25,465 messages. 565 people. One community. Check your recap."><meta property="og:url" content="https://recap.samkiel.dev/"><meta property="og:image" content="https://recap.samkiel.dev/og.png"><meta property="og:image:secure_url" content="https://recap.samkiel.dev/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="samkiel.dev Wrapped 2026, 25,465 messages and 565 people"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta name="twitter:description" content="25,465 messages. 565 people. One community. Check your recap."><meta name="twitter:image" content="https://recap.samkiel.dev/og.png"><meta name="twitter:image:alt" content="samkiel.dev Wrapped 2026 recap card"><!--SOCIAL-META-END--><meta name="theme-color" content="#12002e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wrapped 2026"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;background:#12002e;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -77,7 +77,7 @@ body.paused #paused{display:block}
 #suggest button,#csuggest button{display:flex;justify-content:space-between;width:100%;border:0;background:#fff;padding:14px 16px;font:900 16px Inter;cursor:pointer;text-align:left}
 #suggest button.sel,#suggest button:hover,#csuggest button.sel,#csuggest button:hover{background:#f1eaff}
 #suggest mark{background:#ffe45e;border-radius:3px}
-.sharegrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.sharegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .sharegrid a,.sharegrid button{border:0;border-radius:99px;padding:12px 4px;font:900 13px Inter;min-width:0;white-space:nowrap;text-align:center;text-decoration:none;background:#160033;color:#fff;cursor:pointer}
 #out{padding-bottom:4px}
 .slide.personal{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:58px 18px 44px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
@@ -119,9 +119,10 @@ body.personal-active .nav{width:13%}
 <div id="brandmark" aria-hidden="true">ѕαмкιєℓ.∂єν</div><div id="hint">Tap to continue →</div><button id="music" aria-label="Play music" aria-pressed="false" title="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></main>
 <script>
 const fmt=n=>n.toLocaleString('en-US');
+const fmtHour=h=>(((Number(h)%24)+11)%12+1)+((Number(h)%24)>=12?'pm':'am');
 const CHANNEL='https://whatsapp.com/channel/0029VbAhWo3C6Zvf2t4Rne0h';
-const RENAMES={'Samkiel':'rich dev','fwesh💎':'fwesh','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};
-const SLUG_OVERRIDES={'Samkiel':'richdev','Eke (¤_¤)':'samkiel'};
+const RENAMES={'Samkiel':'rich dev','fwesh💎':'fwesh','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel','Pac Man▪️':'Pac Man','Cyberactive😈':'Cyberactive','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'Emerald'};
+const SLUG_OVERRIDES={'Samkiel':'richdev','Eke (¤_¤)':'samkiel','Pac Man▪️':'pacman','Cyberactive😈':'cyberactive','Emerald':'emerald','44th-studio':'44th-studio'};
 function renameAll(o){if(Array.isArray(o))o.forEach(renameAll);else if(o&&typeof o==='object'){if(o.name){if(RENAMES[o.name])o.name=RENAMES[o.name];else{const ph=String(o.name).match(/^\+\d{3}\D*(\d{4})$/);if(ph)o.name=ph[1];else o.name=String(o.name).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,'')}}Object.values(o).forEach(renameAll)}}
 let S,idx=0,timer,timerStart=0,timerLeft=7000,paused=false,dir=1,holdT,holding=false;const SLIDE_MS=7000;
 const slidesEl=document.getElementById('slides'),barsEl=document.getElementById('bars');
@@ -130,9 +131,34 @@ function count(el,to){if(matchMedia('(prefers-reduced-motion: reduce)').matches)
 function rain(host,emojis){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<26;i++){let s=document.createElement('span');s.className='rain';s.textContent=emojis[i%emojis.length];s.style.left=Math.random()*96+'%';s.style.animationDuration=(2.4+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 
 function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
-function assignSlugs(){let seen={};S.membersList.forEach(m=>{if(m.slug){seen[m.slug]=1;return}let b=SLUG_OVERRIDES[m.name]||slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+(RENAMES[m.name]||'')+' '+k+(k==='fwesh'?' 7494 fresh':k==='samkiel'?' eke samkiel ѕαмкιєℓ ezekiel samuel 7158':k==='richdev'?' rich dev 4825':'' )).toLowerCase()})}
+function assignSlugs(){let seen={};S.membersList.forEach(m=>{if(m.slug){seen[m.slug]=1;return}let b=SLUG_OVERRIDES[m.name]||slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+(RENAMES[m.name]||'')+' '+k+(k==='fwesh'?' 7494 fresh':k==='samkiel'?' eke samkiel ѕαмкιєℓ 7158 samkiel.dev':k==='richdev'?' rich dev 4825 samuel ezekiel':k==='pacman'?' pac man 6920':k==='cyberactive'?' cyber active':k==='emerald'?' emerald':k==='44th-studio'?' 44th being 44th_being':'' )).toLowerCase()})}
 function matchScore(m,v){return Math.max(fuzzy(v,m.name),fuzzy(v,m.search||''),fuzzy(v,m.slug||''))}
 function shareUrl(m){return 'https://recap.samkiel.dev/u/'+m.slug}
+
+let _lastShareTemplate=-1;
+function shareText(p,rank,pct,url){
+ const name=String(p.name).toLowerCase(),count=fmt(p.count),days=fmt(p.activeDays),media=fmt(p.media),night=fmt(p.night||0),words=fmt(p.words),peak=fmtHour(p.peakHour),brand='ѕαмкιєℓ.∂єν';
+ const templates=[
+  `i actually talked ${count} times in ${brand} this year 😂 rank #${rank}, top ${pct}%. check your wrapped: ${url}`,
+  `${name} wrapped is out 🔥 ${count} messages, ${days} active days, rank #${rank}. ${brand} saw everything: ${url}`,
+  `not me dropping ${count} messages and landing top ${pct}% 😭 my ${brand} wrapped: ${url}`,
+  `rank #${rank} no be small thing o 😂 ${count} messages, ${media} media sent. see my ${brand} wrapped: ${url}`,
+  `i showed up ${days} days and typed ${words} words. ${brand} really kept receipts 👀 ${url}`,
+  `my ${brand} wrapped said ${count} messages, rank #${rank}. i need to touch grass small 😂 ${url}`,
+  `${night} night messages, peak time ${peak}?? ${brand} exposed me 🌚 rank #${rank}, top ${pct}%: ${url}`,
+  `officially a top ${pct}% yapper in ${brand} 🔥 ${count} messages no be beans: ${url}`,
+  `${name} by day, ${brand} menace by night 😂 ${night} night msgs, rank #${rank}: ${url}`,
+  `wrapped check: ${count} messages, ${days} active days, peak time ${peak}. ${brand} no dey lie: ${url}`,
+  `i came, i saw, i typed ${words} words 😭 rank #${rank} in ${brand}: ${url}`,
+  `if talking was a sport, na top ${pct}% i finish 🏆 ${count} messages in ${brand}: ${url}`,
+  `my phone battery suffered for this: ${count} messages, ${days} active days 🔥 ${brand} wrapped: ${url}`,
+  `rank #${rank}, ${media} media, ${night} night messages. ${brand} stats are stat-ing 😂 ${url}`,
+  `check am yourself, ${brand} wrapped no dey hide anything 👀 ${name}, ${count} messages: ${url}`,
+  `soft life no reach group chat 😭 ${count} messages and top ${pct}% in ${brand}: ${url}`
+ ];
+ let i;do{i=Math.floor(Math.random()*templates.length)}while(templates.length>1&&i===_lastShareTemplate);
+ _lastShareTemplate=i;return templates[i];
+}
 function fuzzy(q,name){q=q.toLowerCase();name=name.toLowerCase();if(name.includes(q))return 100-q.length;let i=0,score=0;for(const c of name){if(c===q[i]){score++;i++;if(i===q.length)return score}}return -1}
 function codeBg(){document.getElementById('codebg').innerHTML=''}
 addEventListener('pointermove',e=>{const h=document.getElementById('codebg');if(h)h.style.transform=`translate(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-14}px)`});
@@ -149,7 +175,7 @@ function build(){codeBg();assignSlugs();
  const defs=[
   {bg:'linear-gradient(160deg,#5b00d6,#ff2e88)',html:`<p class="k brand">ѕαмкιєℓ.∂єν presents</p><h1>Your<br>2026<br>Wrapped</h1><div class="bubble">omo, we talked a LOT 😂</div><p class="sub">565 people. One group chat. Zero chill.</p>`},
   {bg:'linear-gradient(160deg,#ff6a00,#ffb300)',html:`<p class="k">Total messages</p><div class="big" data-count="${S.total}">0</div><p class="sub">messages across ${S.activeDays} active days. That is a whole novel, but make it chaos.</p><div class="bubble me">dey play 😭</div>`},
-  {bg:'linear-gradient(160deg,#007a4d,#00c853)',html:`<p class="k">The people</p><div class="big" data-count="${S.members}">0</div><p class="sub">members showed up. Peak hour? <b>9PM</b> — ${fmt(S.peakHour[1])} messages when everybody should be resting.</p>`},
+  {bg:'linear-gradient(160deg,#007a4d,#00c853)',html:`<p class="k">The people</p><div class="big" data-count="${S.members}">0</div><p class="sub">members showed up. Peak hour? <b>${fmtHour(S.peakHour[0])}</b> — ${fmt(S.peakHour[1])} messages when everybody should be resting.</p>`},
   {bg:'linear-gradient(160deg,#12002e,#5b00d6)',html:`<p class="k">Biggest day ever</p><h2>20 Dec<br>2026</h2><div class="big" data-count="${S.peakDay[1]}">0</div><p class="sub">messages in ONE day. December alone did ${fmt(S.peakMonth[1])}. Una no dey tire?</p>`},
   {bg:'linear-gradient(160deg,#ff2e88,#ff6a00)',html:`<p class="k">Month by month</p><h2>It kept<br>getting louder</h2>${monthChart}`},
   {bg:'linear-gradient(160deg,#ffb300,#ff2e88)',rain:['😂','😭','🔥','🌚'],html:`<p class="k">Top emoji</p><div class="big">😂</div><p class="sub">used ${fmt(S.topEmojis[0][1])} times. Followed by 😭 ${fmt(S.topEmojis[1][1])} and 🥲 ${fmt(S.topEmojis[2][1])}. This community is not okay (affectionate).</p>`},
@@ -314,17 +340,19 @@ function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)tr
   <div class="card" id="pcard"><p class="k" style="color:#5b00d6">ѕαмкιєℓ.∂єν Wrapped</p><h2 class="pname">${esc(p.name)}</h2>
    <div class="big">${fmt(p.count)}</div><b>messages · rank #${rank} · top ${pct}%</b>
    <div class="grid"><div><span>${p.activeDays}</span>active days</div><div><span>${p.media}</span>media sent</div>
-   <div><span>${fmt(p.words)}</span>words typed</div><div><span>${p.peakHour}:00</span>peak hour</div></div>
+   <div><span>${fmt(p.words)}</span>words typed</div><div><span>${fmtHour(p.peakHour)}</span>peak hour</div></div>
    <p class="plink">recap.ѕαмкιєℓ.∂єν/u/${p.slug}</p></div>
-   <div class="sharegrid"><button id="copy">Copy link</button>
-   <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('My ѕαмкιєℓ.∂єν 2026 Wrapped: '+fmt(p.count)+' messages, rank #'+rank+' 🔥 '+url)}">WhatsApp</a>
-   <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent('My ѕαмкιєℓ.∂єν 2026 Wrapped: '+fmt(p.count)+' messages, rank #'+rank+' 🔥')}&url=${encodeURIComponent(url)}">Share on X</a></div>
+   <div class="sharegrid"><button id="copy">Copy share text</button><button id="nativeShare">Share</button>
+   <a id="shareWhatsApp" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a>
+   <a id="shareX" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet">Share on X</a></div>
    <button class="btn" id="dl">⬇ Download share card</button>
    <div class="searchwrap" style="margin-top:12px"><input id="cq" placeholder="Compare with a friend, start typing" autocomplete="off"><div id="csuggest"></div></div><div id="compare"></div>
    <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community</a>`;
  document.getElementById('dl').onclick=()=>{trk('download_card',{slug:p.slug});download(p,rank,pct)};
- out.querySelectorAll('.sharegrid a').forEach(a=>a.addEventListener('click',()=>trk('share_click',{channel:a.textContent.includes('WhatsApp')?'whatsapp':'x',slug:p.slug})));
- document.getElementById('copy').onclick=async e=>{trk('copy_link',{slug:p.slug});trk('share_click',{channel:'copy',slug:p.slug});try{await navigator.clipboard.writeText(url);e.target.textContent='Copied ✓'}catch{e.target.textContent=url}};
+ document.getElementById('shareWhatsApp').onclick=e=>{trk('share_click',{channel:'whatsapp',slug:p.slug});e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(shareText(p,rank,pct,url))};
+ document.getElementById('shareX').onclick=e=>{trk('share_click',{channel:'x',slug:p.slug});e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText(p,rank,pct,url))};
+ document.getElementById('copy').onclick=async e=>{trk('copy_link',{slug:p.slug});trk('share_click',{channel:'copy',slug:p.slug});const text=shareText(p,rank,pct,url);try{await navigator.clipboard.writeText(text);e.target.textContent='Copied ✓'}catch{e.target.textContent=text}};
+ document.getElementById('nativeShare').onclick=async e=>{trk('share_click',{channel:'native',slug:p.slug});const text=shareText(p,rank,pct,url);try{if(navigator.share)await navigator.share({title:'ѕαмкιєℓ.∂єν Wrapped 2026',text});else{await navigator.clipboard.writeText(text);e.target.textContent='Copied ✓'}}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(text);e.target.textContent='Copied ✓'}catch{}}}};
  wireSuggest(document.getElementById('cq'),document.getElementById('csuggest'),o=>{trk('compare',{slug:o.slug});
    const or=S.membersList.indexOf(o)+1;
    document.getElementById('compare').innerHTML=`<div class="card"><b>Compare</b><div class="grid">
@@ -370,7 +398,7 @@ function download(p,rank,pct){
  x.font='190px "Space Grotesk"';x.fillText(fmt(p.count),70,760);
  x.font='900 52px Inter';x.fillText(`messages · rank #${rank} · top ${pct}%`,70,850);
  x.font='700 46px Inter';x.fillText(`${p.activeDays} active days · ${p.media} media`,70,960);
- x.fillText(`${fmt(p.words)} words · peak ${p.peakHour}:00`,70,1040);
+ x.fillText(`${fmt(p.words)} words · peak ${fmtHour(p.peakHour)}`,70,1040);
  x.font='900 48px Inter';x.fillText('recap.ѕαмкιєℓ.∂єν',70,1240);
  const a=document.createElement('a');a.download='samkiel-wrapped.png';a.href=c.toDataURL('image/png');a.click();
 }
