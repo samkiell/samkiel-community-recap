@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-identity-merges">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-editorial-rows">
 <!--SOCIAL-META-START--><title>ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="28,303 messages. 562 people. One community. Your 2026 Wrapped. Check your recap."><link rel="canonical" href="https://recap.samkiel.dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:locale" content="en_US"><meta property="og:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="28,303 messages. 562 people. One community. Check your recap."><meta property="og:url" content="https://recap.samkiel.dev/"><meta property="og:image" content="https://recap.samkiel.dev/og.png"><meta property="og:image:secure_url" content="https://recap.samkiel.dev/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="samkiel.dev Wrapped 2026, 28,303 messages and 562 people"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta name="twitter:description" content="28,303 messages. 562 people. One community. Check your recap."><meta name="twitter:image" content="https://recap.samkiel.dev/og.png"><meta name="twitter:image:alt" content="samkiel.dev Wrapped 2026 recap card"><!--SOCIAL-META-END--><meta name="theme-color" content="#12002e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wrapped 2026"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;background:#12002e;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -51,6 +51,13 @@ input{width:100%;border:0;border-radius:16px;padding:16px;font:900 17px Inter;ma
 .monthchart text{fill:#fff;font-family:Inter,sans-serif;font-weight:900}
 .monthchart .val{font-size:14px}.monthchart .mon{font-size:13px;letter-spacing:.04em}
 .bars2{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:26px}.bars2 i{flex:1;background:#fff;border-radius:8px 8px 0 0;min-height:5px;animation:grow .8s both}@keyframes grow{from{height:0}}
+.erows{margin-top:18px;border-top:1px solid rgba(255,255,255,.45)}
+.erow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:11px 0 10px;border-bottom:1px solid rgba(255,255,255,.45)}
+.erow .lab{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;opacity:.88}
+.erow .who{font-size:clamp(22px,6.4vw,29px);font-weight:900;line-height:1.05;margin-top:3px;overflow-wrap:anywhere}
+.erow .note{font-size:12px;font-weight:700;opacity:.86;margin-top:3px}
+.erow .val{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(34px,10vw,44px);font-weight:700;line-height:.95;text-align:right;flex:none}
+.erows.compact .erow{padding:7px 0 6px}.erows.compact .who{font-size:clamp(19px,5.6vw,24px);margin-top:1px}.erows.compact .val{font-size:clamp(26px,7.6vw,34px)}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.chip{background:#fff;color:#160033;border-radius:99px;padding:10px 14px;font-weight:900}
 .join{display:block;text-align:center;text-decoration:none;background:#25d366;color:#062b16;border-radius:99px;padding:16px 20px;font:900 17px Inter;margin-top:14px;box-shadow:6px 6px 0 rgba(0,0,0,.3)}
 .slide>.confetti{position:absolute;top:-20px;width:10px;height:16px;z-index:5;animation:fall linear forwards;border-radius:3px;pointer-events:none}
@@ -208,6 +215,7 @@ function pauseHold(){if(holding)return;holding=true;paused=true;document.body.cl
 function releaseHold(){if(!holding)return;holding=false;paused=false;document.body.classList.remove('paused');schedule(timerLeft||SLIDE_MS)}
 function build(){codeBg();assignSlugs();
  const top=S.top,lbName=(p,j)=>/^\+\d{3}/.test(S._lbNames[j]||'')?S._lbNames[j]:p.name,months=S.months.slice(-6),maxM=Math.max(...months.map(m=>m[1]));
+ const erow=(lab,who,note,val)=>`<div class="erow"><div><div class="lab">${lab}</div><div class="who">${who}</div>${note?`<div class="note">${note}</div>`:''}</div><div class="val">${val}</div></div>`;
  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  const pts=months.map((m,i)=>[14+i*64.4,262-(m[1]/maxM)*244]);
  const linePts=pts.map(q=>q.join(',')).join(' ');
@@ -223,16 +231,18 @@ function build(){codeBg();assignSlugs();
   {bg:'linear-gradient(160deg,#00a6a6,#007a4d)',html:`<p class="k">Media dump</p><div class="big" data-count="${S.media}">0</div><p class="sub">media files, gallery merchants. ${fmt(S.stickers)} stickers, ${S.voice} voice notes. ${S.links} links dropped, half of you are unpaid promoters. ${S.deleted} deleted messages, the evidence is gone 👀</p>`},
   {bg:'linear-gradient(160deg,#5b00d6,#12002e)',html:`<p class="k">Leaderboard podium</p><h2>Top<br>yappers</h2><p class="sub">Pac Man did not come to play.</p><div class="podium">
     ${[1,0,2].map((j,k)=>`<div class="pod"><div class="who">${esc(lbName(top[j],j))}</div><div class="n">${fmt(top[j].count)}</div><div class="block" style="height:${[110,150,84][k]}px">${j+1}</div></div>`).join('')}</div>`},
-  {bg:'linear-gradient(160deg,#ff6a00,#5b00d6)',html:`<p class="k">Leaderboard</p><h2>Hall of<br>fame</h2><div class="rows">${top.slice(3,10).map((p,i)=>`<div class="row"><span>${i+4}. ${esc(lbName(p,i+3))}</span><span>${fmt(p.count)}</span></div>`).join('')}</div>`},
-  {bg:'linear-gradient(160deg,#007a4d,#ffb300)',html:`<p class="k">Awards night</p><h2>And the<br>winners are…</h2><div class="chips">
-    <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)}, sleep was available, they declined</span><span class="chip">📸 Media king: ${esc(S.mediaKings[0].name)}, gallery merchant</span>
-    <span class="chip">📚 Longest talker: ${esc(S.longest[0].name)}</span><span class="chip">🗣️ Word of the year: “dey” ×${fmt(S.topWords[0][1])}</span></div>`},
-  {bg:'linear-gradient(160deg,#ffb300,#007a4d)',rain:['🏆','🔥','😂'],html:`<p class="k">Top moments</p><h2>Moments<br>that carried</h2><div class="chips">
-    <span class="chip">😂 Funniest / loudest day: 20 Dec · ${fmt(S.peakDay[1])} msgs</span>
-    <span class="chip">🔥 Longest run: ${esc([...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].name)} · ${[...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].activeDays} active days</span>
-    <span class="chip">🎭 Sticker & media king: ${esc(S.mediaKings[0].name)} · ${fmt(S.mediaKings[0].media)} media</span>
-    <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)} · ${S.nightOwls[0].night} night msgs</span>
-    <span class="chip">📅 Loudest weekday: ${S.weekdays[0][0]}</span></div>`},
+  {bg:'linear-gradient(160deg,#ff6a00,#5b00d6)',html:`<p class="k">Leaderboard</p><h2>Hall of<br>fame</h2><div class="erows compact">${top.slice(3,10).map((p,i)=>erow('Rank #'+(i+4),esc(lbName(p,i+3)),'messages',fmt(p.count))).join('')}</div>`},
+  {bg:'linear-gradient(160deg,#007a4d,#ffb300)',html:`<p class="k">Awards night</p><h2>And the<br>winners are…</h2><div class="erows">
+    ${erow('🌙 Night owl',esc(S.nightOwls[0].name),'sleep was available, they declined',fmt(S.nightOwls[0].night))}
+    ${erow('📸 Media king',esc(S.mediaKings[0].name),'gallery merchant',fmt(S.mediaKings[0].media))}
+    ${erow('📚 Longest talker',esc(S.longest[0].name),'words typed',fmt(S.longest[0].words))}
+    ${erow('🗣️ Word of the year','“'+esc(S.topWords[0][0])+'”','times used',fmt(S.topWords[0][1]))}</div>`},
+  {bg:'linear-gradient(160deg,#ffb300,#007a4d)',rain:['🏆','🔥','😂'],html:`<p class="k">Top moments</p><h2>Moments<br>that carried</h2><div class="erows">
+    ${erow('Loudest day','20 Dec',fmt(S.peakDay[1])+' messages',fmt(S.peakDay[1]))}
+    ${erow('Longest run',esc([...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].name),[...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].activeDays+' active days',[...S.membersList].sort((a,b)=>b.activeDays-a.activeDays)[0].activeDays)}
+    ${erow('Media king',esc(S.mediaKings[0].name),fmt(S.mediaKings[0].media)+' media',fmt(S.mediaKings[0].media))}
+    ${erow('Night owl',esc(S.nightOwls[0].name),S.nightOwls[0].night+' night msgs',S.nightOwls[0].night)}
+    ${erow('Loudest weekday',S.weekdays[0][0],'every week',S.weekdays[0][0].slice(0,3).toUpperCase())}</div>`},
   {bg:'linear-gradient(160deg,#12002e,#ff2e88)',personal:true,html:`<p class="k">Your turn</p><h2>Find your<br>Wrapped</h2><p class="sub">Search your name or last 4 digits.</p>
     <div class="searchwrap"><input id="q" placeholder="Start typing your name or last 4 digits" autocomplete="off" role="combobox" aria-expanded="false"><div id="suggest" role="listbox"></div></div><button class="btn" id="go">Show my recap</button><div id="out"></div>`},
   {bg:'linear-gradient(160deg,#ff2e88,#5b00d6)',rain:['🔥','😂','🎉','💜'],confetti:true,final:true,html:`<p class="k">That's a wrap</p><h1>See you<br>in 2027</h1><div class="bubble">same group, louder energy 🔥</div>
