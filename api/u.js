@@ -6,7 +6,7 @@ module.exports=(req,res)=>{
  const old=slug.match(/^user-(\d{4})$/); if(old){res.setHeader('location','/u/'+old[1]);return res.status(308).send('')}
  if(slug==='4825'){res.setHeader('location','/u/richdev');return res.status(308).send('')}
  if(slug==='7494'){res.setHeader('location','/u/fwesh');return res.status(308).send('')}
- if(['eke','samkiel-2','samkiel-3'].includes(slug)){res.setHeader('location','/u/samkiel');return res.status(308).send('')}
+ if(['eke','samkiel-2','samkiel-3','samuel-ezekiel','7158'].includes(slug)){res.setHeader('location','/u/samkiel');return res.status(308).send('')}
  if(false){res.setHeader('location','/u/samkiel');return res.status(308).send('')}
  let html=fs.readFileSync(path.join(process.cwd(),'index.html'),'utf8');
  let stats; try{stats=JSON.parse(fs.readFileSync(path.join(process.cwd(),'stats.json'),'utf8'))}catch{stats={membersList:[],members:565}}
