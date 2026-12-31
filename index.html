@@ -122,7 +122,7 @@ const fmt=n=>n.toLocaleString('en-US');
 const fmtHour=h=>(((Number(h)%24)+11)%12+1)+((Number(h)%24)>=12?'pm':'am');
 const CHANNEL='https://whatsapp.com/channel/0029VbAhWo3C6Zvf2t4Rne0h';
 const RENAMES={'Samkiel':'rich dev','fwesh💎':'fwesh','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel','Pac Man▪️':'Pac Man','Cyberactive😈':'Cyberactive','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'Emerald'};
-const SLUG_OVERRIDES={'Samkiel':'richdev','Eke (¤_¤)':'samkiel','Pac Man▪️':'pacman','Cyberactive😈':'cyberactive','Emerald':'emerald','44th-studio':'44th-studio'};
+const SLUG_OVERRIDES={'Samkiel':'richdev','Eke (¤_¤)':'samkiel','Pac Man▪️':'pacman','Cyberactive😈':'cyberactive','Emerald':'emerald','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'emerald','44th-studio':'44th-studio'};
 function renameAll(o){if(Array.isArray(o))o.forEach(renameAll);else if(o&&typeof o==='object'){if(o.name){if(RENAMES[o.name])o.name=RENAMES[o.name];else{const ph=String(o.name).match(/^\+\d{3}\D*(\d{4})$/);if(ph)o.name=ph[1];else o.name=String(o.name).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,'')}}Object.values(o).forEach(renameAll)}}
 let S,idx=0,timer,timerStart=0,timerLeft=7000,paused=false,dir=1,holdT,holding=false;const SLIDE_MS=7000;
 const slidesEl=document.getElementById('slides'),barsEl=document.getElementById('bars');
