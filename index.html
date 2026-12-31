@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-editorial-rows">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-vs-challenge-404">
 <!--SOCIAL-META-START--><title>ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="28,303 messages. 562 people. One community. Your 2026 Wrapped. Check your recap."><link rel="canonical" href="https://recap.samkiel.dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:locale" content="en_US"><meta property="og:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="28,303 messages. 562 people. One community. Check your recap."><meta property="og:url" content="https://recap.samkiel.dev/"><meta property="og:image" content="https://recap.samkiel.dev/og.png"><meta property="og:image:secure_url" content="https://recap.samkiel.dev/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="samkiel.dev Wrapped 2026, 28,303 messages and 562 people"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta name="twitter:description" content="28,303 messages. 562 people. One community. Check your recap."><meta name="twitter:image" content="https://recap.samkiel.dev/og.png"><meta name="twitter:image:alt" content="samkiel.dev Wrapped 2026 recap card"><!--SOCIAL-META-END--><meta name="theme-color" content="#12002e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wrapped 2026"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;background:#12002e;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -271,7 +271,7 @@ function build(){codeBg();assignSlugs();
   x0=null;dragging=false;dragD=0;dragNeighbor=-1};
  addEventListener('pointerup',endPtr);addEventListener('pointercancel',endPtr);
  addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key==='ArrowRight'||e.key===' '){dir=1;go(idx+1)}if(e.key==='ArrowLeft'){dir=-1;go(idx-1)}});
- go(0);routeUser();routeVs();
+ go(0);routeUser();routeVs();routeChallenge();routeFind();
 }
 
 function routeUser(){const m=location.pathname.match(/^\/u\/([^/]+)/);if(!m)return;const p=S.membersList.find(x=>x.slug===decodeURIComponent(m[1]));if(!p)return;
@@ -280,6 +280,20 @@ function routeUser(){const m=location.pathname.match(/^\/u\/([^/]+)/);if(!m)retu
 function routeVs(){const m=location.pathname.match(/^\/vs\/([^/]+)\/([^/]+)/);if(!m)return;const a=S.membersList.find(x=>x.slug===decodeURIComponent(m[1])),b=S.membersList.find(x=>x.slug===decodeURIComponent(m[2]));if(!a||!b)return;
  const pi=window._defs.findIndex(d=>d.personal);dir=1;go(pi);showPerson(a,true);history.replaceState(null,'','/vs/'+a.slug+'/'+b.slug);renderCompare(a,b);
  const c=document.getElementById('compare');if(c)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center'}),350)}
+let challengeTarget=null;
+function routeChallenge(){const m=location.pathname.match(/^\/vs\/([^/]+)\/?$/);if(!m)return;const t=S.membersList.find(x=>x.slug===decodeURIComponent(m[1]));if(!t)return;
+ challengeTarget=t;trk('challenge_view',{slug:t.slug});
+ const pi=window._defs.findIndex(d=>d.personal);dir=1;go(pi);
+ const slide=document.querySelectorAll('.slide')[pi];
+ const k=slide.querySelector('.k'),h=slide.querySelector('h2'),sub=slide.querySelector('.sub'),goBtn=document.getElementById('go'),out=document.getElementById('out');
+ const rank=S.membersList.indexOf(t)+1;
+ if(k)k.textContent='⚔️ Challenge';
+ if(h)h.innerHTML='Think you can<br>beat '+esc(t.name)+'?';
+ if(sub)sub.textContent='Search yourself, then we go head to head. No hiding.';
+ if(goBtn)goBtn.textContent='Show the battle ⚔️';
+ if(out)out.innerHTML='<div class="card"><p class="k" style="color:#5b00d6">The opponent</p><h2 class="pname">'+esc(t.name)+'</h2><div class="big">'+fmt(t.count)+'</div><b>messages · rank #'+rank+'</b><p class="roast">'+fmt(t.activeDays)+' active days · '+fmt(t.media)+' media · peak '+fmtHour(t.peakHour)+'</p><p class="plink">recap.ѕαмкιєℓ.∂єν/vs/'+t.slug+'</p></div><div class="bubble">pick yourself above, make we see who talk pass 😂</div>';
+}
+function routeFind(){if(location.hash!=='#find')return;const pi=window._defs.findIndex(d=>d.personal);dir=1;go(pi)}
 const REDUCED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cubeBusy=false,cubeTimer=null,cubeTarget=null,dragNeighbor=-1;
 function cubeW(){const w=slidesEl.clientWidth||390;slidesEl.style.setProperty('--cube-w',w+'px');return w}
@@ -424,6 +438,7 @@ function wireSuggest(q,box,onPick){
    items=rec.map(sl=>S.membersList.find(m=>m.slug===sl)).filter(Boolean);
    if(!items.length)items=S.membersList.slice(0,6);}
   else items=S.membersList.map(m=>[matchScore(m,v),m]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]);
+  if(challengeTarget&&q.id==='q')items=items.filter(m=>m.slug!==challengeTarget.slug);
   sel=items.length?0:-1;
   box.innerHTML=items.length?items.map((m,i)=>`<button type="button" role="option" class="${i===sel?'sel':''}" data-i="${i}"><span>${esc(m.name)}</span><span>${fmt(m.count)}</span></button>`).join(''):'<button type="button">No match. Try last 4 digits.</button>';
   box.style.display='block';q.setAttribute('aria-expanded','true');
@@ -441,9 +456,14 @@ function wireSuggest(q,box,onPick){
 }
 function wirePersonal(){
  const q=document.getElementById('q');if(!q||q._w)return;
- wireSuggest(q,document.getElementById('suggest'),showPerson);
+ const onPick=p=>{
+  if(challengeTarget){
+   if(p.slug===challengeTarget.slug){document.getElementById('out').innerHTML='<div class="bubble">na you be '+esc(challengeTarget.name)+' na 😂 pick yourself... wait, that is yourself. Share this link and let somebody else try.</div>';return}
+   trk('challenge_pick',{slug:p.slug});location.href='/vs/'+p.slug+'/'+challengeTarget.slug;return}
+  showPerson(p)};
+ wireSuggest(q,document.getElementById('suggest'),onPick);
  document.getElementById('go').onclick=()=>{const v=q.value.trim().toLowerCase();const p=S.membersList.find(m=>m.name.toLowerCase().includes(v))||S.membersList.map(m=>[matchScore(m,v),m]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0])[0]?.[1];
-  if(p)showPerson(p);else{trk('search',{found:false});document.getElementById('out').innerHTML='<div class="bubble">No match. Try your name or last 4 digits.</div>'}};
+  if(p)onPick(p);else{trk('search',{found:false});document.getElementById('out').innerHTML='<div class="bubble">No match. Try your name or last 4 digits.</div>'}};
 }
 async function download(p,rank,pct,btn){
  try{await Promise.all([document.fonts.load('700 120px "Space Grotesk"'),document.fonts.load('900 44px Inter'),document.fonts.load('700 44px Inter')])}catch{}

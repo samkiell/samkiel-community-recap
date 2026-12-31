@@ -1,10 +1,10 @@
 {
   "functions": {
     "api/u.js": {
-      "includeFiles": "{index.html,stats.json}"
+      "includeFiles": "{index.html,404.html,stats.json}"
     },
     "api/vs.js": {
-      "includeFiles": "{index.html,stats.json}"
+      "includeFiles": "{index.html,404.html,stats.json}"
     }
   },
   "headers": [
@@ -43,6 +43,15 @@
         }
       ],
       "source": "/vs/:a/:b"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ],
+      "source": "/vs/:slug"
     }
   ],
   "rewrites": [
@@ -53,6 +62,10 @@
     {
       "destination": "/api/vs?a=:a&b=:b",
       "source": "/vs/:a/:b"
+    },
+    {
+      "destination": "/api/vs?challenge=:slug",
+      "source": "/vs/:slug"
     },
     {
       "destination": "/api/vs?digits=:digits",

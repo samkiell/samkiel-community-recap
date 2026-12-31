@@ -29,6 +29,12 @@ module.exports=(req,res)=>{
   const meta=`<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:locale" content="en_US"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:secure_url" content="${img}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.name)} Wrapped 2026 recap card"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}"><meta name="twitter:image:alt" content="${esc(p.name)} Wrapped 2026 recap card">`;
   html=html.replace(/<!--SOCIAL-META-START-->[\s\S]*?<!--SOCIAL-META-END-->/,meta);
  }
+ if(!p){
+  let nf;try{nf=fs.readFileSync(path.join(process.cwd(),'404.html'),'utf8')}catch{nf='<!doctype html><title>404</title><h1>404</h1><p>This message was deleted.</p><a href="/">Home</a>'}
+  res.setHeader('content-type','text/html; charset=utf-8');
+  res.setHeader('cache-control','no-cache, must-revalidate');
+  return res.status(404).send(nf);
+ }
  res.setHeader('content-type','text/html; charset=utf-8');
  res.setHeader('cache-control','public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
  res.status(200).send(html);
