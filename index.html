@@ -456,7 +456,7 @@ async function download(p,rank,pct,btn){
  tiles.forEach((t,i)=>{const tx=72+(i%2)*480,ty=830+Math.floor(i/2)*168;rr(tx,ty,456,144,34);x.fillStyle='rgba(255,255,255,.16)';x.fill();x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.font='700 62px "Space Grotesk"';x.fillText(t[0],tx+34,ty+72);x.font='800 29px Inter';x.fillStyle='rgba(255,255,255,.78)';x.fillText(t[1],tx+34,ty+116)});
  x.fillStyle='#fff';x.font='900 42px Inter';x.fillText('recap.samkiel.dev',72,1268);
  x.textAlign='right';x.font='800 32px Inter';x.fillStyle='rgba(255,255,255,.78)';x.fillText('check yours →',1008,1268);x.textAlign='left';
- const filename=String(p.slug).replace(/-/g,'_')+'_wrapped_(recap.samkiel.dev).png';
+ const filename=String(p.slug).replace(/-/g,'_')+'_wrapped(recap.samkiel.dev).png';
  const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const done=(msg,success)=>{if(btn){btn.textContent=success?'Saved ✓':msg;if(success){confettiBurst(btn);setTimeout(()=>{if(btn.isConnected)btn.textContent='⬇ Download share card'},1800)}}};
  c.toBlob(async blob=>{
