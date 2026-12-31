@@ -168,7 +168,7 @@ function build(){codeBg();assignSlugs();
    <div class="count"><div><span id="cd-d">–</span>days</div><div><span id="cd-h">–</span>hours</div><div><span id="cd-m">–</span>mins</div></div>
    <p class="sub">2027 Wrapped loading… bigger group, bigger chaos.</p>
    <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community on WhatsApp</a>
-   <button class="btn" onclick="go(0)">↺ Replay</button>
+   <button class="btn" onclick="trk('replay',{});go(0)">↺ Replay</button>
    <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.ѕαмкιєℓ.∂єν · made with love & drift phonk 🎶</p>`}
  ];
  const pat=si=>'<div class="bgpattern" aria-hidden="true"><span style="transform:rotate('+(-8+(si%3)*2)+'deg)">&lt;/&gt;</span></div>';
@@ -211,7 +211,7 @@ function cubeFaces(cur,next,d){
   if(next!=null&&slides[next])slides[next].className=slideCls(next,'on '+(d>0?'cube-next':'cube-prev'));
   return slides;
 }
-function activate(i){
+function activate(i){_maxSlide=Math.max(_maxSlide,i);trk('slide_view',{slide:i,total:window._defs.length});
   const slides=[...document.querySelectorAll('.slide')];
   document.body.classList.toggle('first-slide',i===0);document.body.classList.toggle('personal-active',!!window._defs[i].personal);
   [...barsEl.children].forEach((b,j)=>{b.className=j<i?'done':j===i?'cur':'';b.innerHTML='<b></b>'});
@@ -302,7 +302,7 @@ function cubeDragEnd(d){
 }
 function confetti(host){const cols=['#ff2e88','#ffb300','#00c853','#fff','#5b00d6','#25d366'];for(let i=0;i<90;i++){let s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*98+'%';s.style.background=cols[i%cols.length];s.style.animationDuration=(2.2+Math.random()*2.6)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';s.style.transform='rotate('+Math.random()*360+'deg)';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 let cdTimer;function countdown(){clearInterval(cdTimer);const tick=()=>{let diff=Math.max(0,new Date('2027-01-01T00:00:00+01:00')-Date.now());let d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60;const set=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};set('cd-d',d);set('cd-h',h);set('cd-m',m)};tick();cdTimer=setInterval(tick,30000)}
-function showPerson(p,fromLink){
+function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)trk('search',{found:true});
  const out=document.getElementById('out');if(!out)return;
  const rank=S.membersList.indexOf(p)+1,pct=Math.max(1,Math.round(rank/S.members*100)),url=shareUrl(p);
  history.replaceState(null,'','/u/'+p.slug);
@@ -318,15 +318,16 @@ function showPerson(p,fromLink){
    <button class="btn" id="dl">⬇ Download share card</button>
    <div class="searchwrap" style="margin-top:12px"><input id="cq" placeholder="Compare with a friend, start typing" autocomplete="off"><div id="csuggest"></div></div><div id="compare"></div>
    <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community</a>`;
- document.getElementById('dl').onclick=()=>download(p,rank,pct);
- document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent='Copied ✓'}catch{e.target.textContent=url}};
- wireSuggest(document.getElementById('cq'),document.getElementById('csuggest'),o=>{
+ document.getElementById('dl').onclick=()=>{trk('download_card',{slug:p.slug});download(p,rank,pct)};
+ out.querySelectorAll('.sharegrid a').forEach(a=>a.addEventListener('click',()=>trk('share_click',{channel:a.textContent.includes('WhatsApp')?'whatsapp':'x',slug:p.slug})));
+ document.getElementById('copy').onclick=async e=>{trk('copy_link',{slug:p.slug});trk('share_click',{channel:'copy',slug:p.slug});try{await navigator.clipboard.writeText(url);e.target.textContent='Copied ✓'}catch{e.target.textContent=url}};
+ wireSuggest(document.getElementById('cq'),document.getElementById('csuggest'),o=>{trk('compare',{slug:o.slug});
    const or=S.membersList.indexOf(o)+1;
    document.getElementById('compare').innerHTML=`<div class="card"><b>Compare</b><div class="grid">
    <div><span>${fmt(p.count)}</span>${esc(p.name)} · #${rank}</div><div><span>${fmt(o.count)}</span>${esc(o.name)} · #${or}</div>
    <div><span>${p.activeDays}</span>your active days</div><div><span>${o.activeDays}</span>their active days</div></div>
    <p style="margin-top:10px;font-weight:900">${p.count===o.count?'Dead heat 😂':(p.count>o.count?esc(p.name):esc(o.name))+' talked more by '+fmt(Math.abs(p.count-o.count))+' messages'}</p></div>`});
- const slide=out.closest('.slide');if(slide)requestAnimationFrame(()=>{const pc=document.getElementById('pcard')||out;slide.scrollTo({top:Math.max(0,slide.scrollTop+pc.getBoundingClientRect().top-84),behavior:'smooth'})});
+ const slide=out.closest('.slide');if(slide&&!slide._scrollTrack){slide._scrollTrack=1;slide.addEventListener('scroll',()=>{const d=slide.scrollHeight-slide.clientHeight;if(d>0)_maxScroll=Math.max(_maxScroll,Math.round(slide.scrollTop/d*100))},{passive:true})}if(slide)requestAnimationFrame(()=>{const pc=document.getElementById('pcard')||out;slide.scrollTo({top:Math.max(0,slide.scrollTop+pc.getBoundingClientRect().top-84),behavior:'smooth'})});
 }
 function wireSuggest(q,box,onPick){
  if(!q||q._w)return;q._w=1;let sel=-1,items=[];
@@ -355,7 +356,7 @@ function wirePersonal(){
  const q=document.getElementById('q');if(!q||q._w)return;
  wireSuggest(q,document.getElementById('suggest'),showPerson);
  document.getElementById('go').onclick=()=>{const v=q.value.trim().toLowerCase();const p=S.membersList.find(m=>m.name.toLowerCase().includes(v))||S.membersList.map(m=>[matchScore(m,v),m]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0])[0]?.[1];
-  if(p)showPerson(p);else document.getElementById('out').innerHTML='<div class="bubble">No match. Try your name or last 4 digits.</div>'};
+  if(p)showPerson(p);else{trk('search',{found:false});document.getElementById('out').innerHTML='<div class="bubble">No match. Try your name or last 4 digits.</div>'}};
 }
 function download(p,rank,pct){
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
@@ -385,6 +386,21 @@ track.addEventListener('seeked',()=>requestAnimationFrame(syncWave));
 function startMusic(){if(userOff||!track.paused)return;const p=track.play();if(p)p.then(()=>setMusicUI(true)).catch(()=>setMusicUI(false))}
 startMusic();addEventListener('DOMContentLoaded',startMusic);addEventListener('load',startMusic);addEventListener('pageshow',startMusic);document.addEventListener('visibilitychange',()=>{if(!document.hidden)startMusic()});
 ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#music'))return;startMusic()},{passive:true}));
-musicBtn.onclick=function(){if(!track.paused){userOff=true;track.pause();setMusicUI(false)}else{userOff=false;startMusic()}};
+musicBtn.onclick=function(){trk('music_toggle',{on:track.paused});if(!track.paused){userOff=true;track.pause();setMusicUI(false)}else{userOff=false;startMusic()}};
+
+/* usage analytics: aggregate only, no search text, no raw ids leave hashed server-side */
+const _vid=(()=>{try{let v=localStorage.getItem('recapVid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('recapVid',v)}return v}catch{return 'anon'}})();
+const _sid=(()=>{try{let v=sessionStorage.getItem('recapSid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem('recapSid',v)}return v}catch{return 'sess'}})();
+let _q=[],_maxSlide=0,_maxScroll=0;const _t0=Date.now();
+function trk(t,x={}){_q.push({t,path:location.pathname,...x});if(_q.length>=20)flushTrack()}
+function flushTrack(beacon){if(!_q.length)return;const body=JSON.stringify({vid:_vid,sid:_sid,ref:document.referrer,events:_q});_q=[];
+ try{if(beacon&&navigator.sendBeacon&&navigator.sendBeacon('/api/track',new Blob([body],{type:'application/json'})))return}catch{}
+ fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body,keepalive:true}).catch(()=>{})}
+setInterval(()=>flushTrack(),5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){trk('session_end',{slide:_maxSlide,total:(window._defs||[]).length||13,dur:(Date.now()-_t0)/1000,scroll:_maxScroll});flushTrack(true)}});
+addEventListener('pagehide',()=>{trk('session_end',{slide:_maxSlide,total:(window._defs||[]).length||13,dur:(Date.now()-_t0)/1000,scroll:_maxScroll});flushTrack(true)});
+trk('page_open',{});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.join');if(a)trk('join_click',{where:idx>=((window._defs||[]).length-1)?'final':'personal'})},true);
+
 fetch('/stats.json').then(r=>r.json()).then(d=>{S=d;assignSlugs();renameAll(d);build()});
 </script></body></html>

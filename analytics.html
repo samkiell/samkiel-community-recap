@@ -26,7 +26,7 @@ button{background:#ff2e88;border:0;font-weight:800;cursor:pointer}.row{display:f
 ol{padding-left:20px;font-size:13px;line-height:1.9}section{margin-top:10px}
 @media(max-width:720px){.heat{grid-template-columns:repeat(6,1fr)}}</style></head><body><div class="wrap">
 <div class="top"><span class="brand">ѕαмкιєℓ.∂єν</span><a href="/">← Back to Wrapped</a></div>
-<h1>Community analytics</h1><p class="sub" id="range">Loading…</p>
+<h1>Analytics</h1><div class="row" role="tablist"><button id="tabUsage">Usage</button><button id="tabCommunity" style="background:#ffffff22">Community</button></div><div id="usage"><p class="sub">How people use the shared recap. Aggregate only, no names searched, no raw IPs.</p><div class="grid" id="ukpis"></div><div class="cols"><section class="card"><h2>Slide funnel, sessions reaching each slide</h2><div id="funnel"></div></section><section class="card"><h2>Clicks</h2><div id="clicks"></div></section></div><div class="cols"><section class="card"><h2>Top member recaps viewed</h2><div id="umembers"></div></section><section class="card"><h2>Referrers</h2><div id="uref"></div></section><section class="card"><h2>Devices</h2><div id="udev"></div></section><section class="card"><h2>Countries</h2><div id="ucountry"></div></section></div><section class="card"><h2>Opens by day</h2><div id="udaily"></div></section></div><div id="community" style="display:none"><h2 style="font-size:24px;margin-top:8px">Community analytics</h2><p class="sub" id="range">Loading…</p>
 <div class="row"><input id="q" placeholder="Search a member, jump to their recap" autocomplete="off"><button id="csv">Export CSV</button></div>
 <div id="hits"></div>
 <div class="grid" id="kpis"></div>
@@ -42,8 +42,22 @@ ol{padding-left:20px;font-size:13px;line-height:1.9}section{margin-top:10px}
 <section class="card"><h2>Top words</h2><div class="chips" id="words"></div></section>
 <section class="card"><h2>Top emojis</h2><div class="chips" id="emojis"></div></section>
 </div>
-<p class="sub" style="margin-top:16px">Aggregate stats only, no raw chat. ѕαмкιєℓ.∂єν Wrapped 2026.</p>
+</div><p class="sub" style="margin-top:16px">Aggregate stats only, no raw chat. ѕαмкιєℓ.∂єν Wrapped 2026.</p>
 </div><script>
+
+const ubars=(el,rows)=>{if(!rows||!rows.length){el.innerHTML='<p class="sub">No data yet. Share the recap, numbers land here.</p>';return}let mx=Math.max(...rows.map(r=>r[1]),1);el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${Math.max(2,r[1]/mx*100)}%"></div></div><b>${fmt(r[1])}</b></div>`).join('')};
+fetch('/api/usage').then(r=>r.json()).then(u=>{
+ ukpis.innerHTML=[['Opens',u.opens,'page loads'],['Unique visitors',u.uniques,'people, approx'],['Sessions',u.sessions,'visits'],['Finished recap',u.completion+'%','reached last slide'],['Avg reach',u.avgReach+'%','of slides seen'],['Avg time',u.avgDuration+'s','per session'],['Avg scroll',u.avgScroll+'%','personal card'],['Searches',u.searches,u.searchFound+' found'],['Member views',u.memberViews,'recaps opened'],['Join clicks',u.clicks.join,'WhatsApp community'],['Shares',u.clicks.share,'copy, WhatsApp, X'],['Downloads',u.clicks.download,'share cards']]
+ .map(x=>`<div class="card"><div class="k">${x[0]}</div><div class="v">${typeof x[1]==='number'?fmt(x[1]):x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+ ubars(funnel,u.funnel.map(f=>['Slide '+f.slide,f.sessions]));
+ ubars(clicks,Object.entries(u.clicks).map(([k,n])=>[k,n]));
+ ubars(umembers,u.topMembers.map(m=>[m.k,m.n]));ubars(uref,u.referrers.map(m=>[m.k,m.n]));
+ ubars(udev,u.devices.map(m=>[m.k,m.n]));ubars(ucountry,u.countries.map(m=>[m.k,m.n]));
+ ubars(udaily,u.daily.map(d=>[d.d,d.n]));
+}).catch(()=>{ukpis.innerHTML='<p class="sub">Usage data unavailable right now.</p>'});
+tabUsage.onclick=()=>{usage.style.display='';community.style.display='none';tabUsage.style.background='#ff2e88';tabCommunity.style.background='#ffffff22'};
+tabCommunity.onclick=()=>{usage.style.display='none';community.style.display='';tabCommunity.style.background='#ff2e88';tabUsage.style.background='#ffffff22'};
+
 const fmt=n=>Number(n).toLocaleString('en-NG');
 function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
 let S;
