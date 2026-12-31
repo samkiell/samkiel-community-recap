@@ -22,7 +22,7 @@ module.exports=(req,res)=>{
   const title=`${pa.name} vs ${pb.name} · samkiel.dev Wrapped 2026`;
   const desc=`#${pa.rank} vs #${pb.rank} · ${pa.count.toLocaleString('en-US')} vs ${pb.count.toLocaleString('en-US')} messages. Check your own recap.`;
   const url=`https://recap.samkiel.dev/vs/${pa.slug}/${pb.slug}`;
-  const img=`https://recap.samkiel.dev/api/vs-og?n1=${encodeURIComponent(pa.name)}&c1=${encodeURIComponent(pa.count.toLocaleString('en-US'))}&r1=${pa.rank}&n2=${encodeURIComponent(pb.name)}&c2=${encodeURIComponent(pb.count.toLocaleString('en-US'))}&r2=${pb.rank}`;
+  const img=`https://recap.samkiel.dev/og/${pa.count>=pb.count?pa.slug:pb.slug}.png`;
   const meta=`<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${img}"><meta property="og:image:secure_url" content="${img}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${img}">`;
   html=html.replace(/<!--SOCIAL-META-START-->[\s\S]*?<!--SOCIAL-META-END-->/,meta);
  }
