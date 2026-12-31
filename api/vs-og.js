@@ -1,4 +1,4 @@
-const { ImageResponse } = require('@vercel/og');
+const { ImageResponse, unstable_createNodejsStream } = require('@vercel/og');
 const el = (type, style, children) => ({ type, props: { style, children }, key: null, $$typeof: Symbol.for('react.element') });
 module.exports = async (req, res) => {
   const q = req.query || {};
@@ -15,8 +15,9 @@ module.exports = async (req, res) => {
     el('div', { display:'flex', gap:28, marginTop:38 }, [card(n1,c1,r1,Number(c1.replace(/,/g,''))>Number(c2.replace(/,/g,''))), card(n2,c2,r2,Number(c2.replace(/,/g,''))>Number(c1.replace(/,/g,'')))]),
     el('div', { fontSize:30, fontWeight:700, color:'#ffffff', marginTop:36 }, 'Check your own recap at recap.samkiel.dev'),
   ]), { width:1200, height:630 });
-  const buf = Buffer.from(await img.arrayBuffer());
   res.setHeader('content-type','image/png');
   res.setHeader('cache-control','public, max-age=86400, s-maxage=86400');
-  res.status(200).send(buf);
+  res.status(200);
+  const stream = await unstable_createNodejsStream(img);
+  stream.pipe(res);
 };
