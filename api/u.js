@@ -6,7 +6,7 @@ module.exports=(req,res)=>{
  const old=slug.match(/^user-(\d{4})$/); if(old){res.setHeader('location','/u/'+old[1]);return res.status(308).send('')}
  let html=fs.readFileSync(path.join(process.cwd(),'index.html'),'utf8');
  let stats; try{stats=JSON.parse(fs.readFileSync(path.join(process.cwd(),'stats.json'),'utf8'))}catch{stats={membersList:[],members:565}}
- stats.membersList.forEach(m=>{if(m.name==='Samkiel')m.name='samkiel';if(m.name.startsWith('fwesh'))m.name='fwesh'}); const seen={}; stats.membersList.forEach((m,i)=>{let b=slugify(m.name),k=b,j=2;while(seen[k])k=b+'-'+(j++);seen[k]=1;m.slug=k;m.rank=i+1});
+ const REN={'Samkiel':'samkiel','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};const disp=n=>REN[n]||(String(n).startsWith('fwesh')?'fwesh':(String(n).match(/^\+\d{3}\D*(\d{4})$/)||[])[1]||String(n).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,''));const seen={}; stats.membersList.forEach((m,i)=>{let b=slugify(m.name),k=b,j=2;while(seen[k])k=b+'-'+(j++);seen[k]=1;m.slug=k;m.rank=i+1;m.name=disp(m.name)});
  const p=stats.membersList.find(m=>m.slug===slug);
  if(p){
   const title=`${p.name} · samkiel.dev Wrapped 2026`;
