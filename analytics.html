@@ -45,9 +45,9 @@ ol{padding-left:20px;font-size:13px;line-height:1.9}section{margin-top:10px}
 <p class="sub" style="margin-top:16px">Aggregate stats only, no raw chat. ѕαмкιєℓ.∂єν Wrapped 2026.</p>
 </div><script>
 const fmt=n=>Number(n).toLocaleString('en-NG');
-function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'user-$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
+function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
 let S;
-fetch('/stats.json').then(r=>r.json()).then(d=>{S=d;let seen={};d.membersList.forEach(m=>{let b=slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k});
+fetch('/stats.json').then(r=>r.json()).then(d=>{d.membersList.forEach(m=>{if(m.name==='Samkiel')m.name='samkiel';if(m.name.startsWith('fwesh'))m.name='fwesh'});S=d;let seen={};d.membersList.forEach(m=>{let b=slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k});
 const words=d.membersList.reduce((a,m)=>a+m.words,0);
 range.textContent=`${d.start} to ${d.end} · peak day ${d.peakDay[0]} (${fmt(d.peakDay[1])} messages)`;
 kpis.innerHTML=[['Messages',d.total,'all time'],['Members',d.members,'people in chat'],['Active days',d.activeDays,'days with messages'],['Words tracked',words,'top 250 members'],['Media',d.media,'photos and videos'],['Stickers',d.stickers,''],['Voice notes',d.voice,''],['Links',d.links,'shared'],['Deleted',d.deleted,'messages'],['Peak hour',((d.peakHour[0]+11)%12+1)+(d.peakHour[0]>=12?'pm':'am'),fmt(d.peakHour[1])+' messages'],['Peak month','Dec 2026',fmt(d.peakMonth[1])+' messages'],['Avg / active day',Math.round(d.total/d.activeDays),'messages']]

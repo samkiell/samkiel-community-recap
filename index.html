@@ -107,7 +107,7 @@ body.paused #paused{display:block}
 <script>
 const fmt=n=>n.toLocaleString('en-US');
 const CHANNEL='https://whatsapp.com/channel/0029VbAhWo3C6Zvf2t4Rne0h';
-const RENAMES={'Samkiel':'Rich Dev','Eke (¤_¤)':'samkiel · +234 ••• 7158','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};
+const RENAMES={'Samkiel':'samkiel','fwesh💎':'fwesh','Eke (¤_¤)':'samkiel · +234 ••• 7158','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};
 function renameAll(o){if(Array.isArray(o))o.forEach(renameAll);else if(o&&typeof o==='object'){if(o.name&&RENAMES[o.name])o.name=RENAMES[o.name];Object.values(o).forEach(renameAll)}}
 let S,idx=0,timer,timerStart=0,timerLeft=7000,paused=false,dir=1,holdT,holding=false;const SLIDE_MS=7000;
 const slidesEl=document.getElementById('slides'),barsEl=document.getElementById('bars');
@@ -115,7 +115,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 function count(el,to){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to);return}let t0=performance.now();function f(t){let p=Math.min(1,(t-t0)/1200);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 function rain(host,emojis){for(let i=0;i<26;i++){let s=document.createElement('span');s.className='rain';s.textContent=emojis[i%emojis.length];s.style.left=Math.random()*96+'%';s.style.animationDuration=(2.4+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 
-function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'user-$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
+function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
 function assignSlugs(){let seen={};S.membersList.forEach(m=>{let b=slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k})}
 function shareUrl(m){return 'https://recap.samkiel.dev/u/'+m.slug}
 function fuzzy(q,name){q=q.toLowerCase();name=name.toLowerCase();if(name.includes(q))return 100-q.length;let i=0,score=0;for(const c of name){if(c===q[i]){score++;i++;if(i===q.length)return score}}return -1}

@@ -1,11 +1,12 @@
 const fs=require('fs'),path=require('path');
-function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'user-$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
+function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 module.exports=(req,res)=>{
  const slug=String((req.query&&req.query.slug)||'').toLowerCase();
+ const old=slug.match(/^user-(\d{4})$/); if(old){res.setHeader('location','/u/'+old[1]);return res.status(308).send('')}
  let html=fs.readFileSync(path.join(process.cwd(),'index.html'),'utf8');
  let stats; try{stats=JSON.parse(fs.readFileSync(path.join(process.cwd(),'stats.json'),'utf8'))}catch{stats={membersList:[],members:565}}
- const seen={}; stats.membersList.forEach((m,i)=>{let b=slugify(m.name),k=b,j=2;while(seen[k])k=b+'-'+(j++);seen[k]=1;m.slug=k;m.rank=i+1});
+ stats.membersList.forEach(m=>{if(m.name==='Samkiel')m.name='samkiel';if(m.name.startsWith('fwesh'))m.name='fwesh'}); const seen={}; stats.membersList.forEach((m,i)=>{let b=slugify(m.name),k=b,j=2;while(seen[k])k=b+'-'+(j++);seen[k]=1;m.slug=k;m.rank=i+1});
  const p=stats.membersList.find(m=>m.slug===slug);
  if(p){
   const title=`${p.name} · samkiel.dev Wrapped 2026`;
