@@ -1,14 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--SOCIAL-META-START--><title>ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="25,465 messages. 565 people. One community. Your 2026 Wrapped. Check your recap."><link rel="canonical" href="https://recap.samkiel.dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:locale" content="en_US"><meta property="og:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="25,465 messages. 565 people. One community. Check your recap."><meta property="og:url" content="https://recap.samkiel.dev/"><meta property="og:image" content="https://recap.samkiel.dev/og.png"><meta property="og:image:secure_url" content="https://recap.samkiel.dev/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="samkiel.dev Wrapped 2026, 25,465 messages and 565 people"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta name="twitter:description" content="25,465 messages. 565 people. One community. Check your recap."><meta name="twitter:image" content="https://recap.samkiel.dev/og.png"><meta name="twitter:image:alt" content="samkiel.dev Wrapped 2026 recap card"><!--SOCIAL-META-END--><meta name="theme-color" content="#12002e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wrapped 2026"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#12002e;font-family:Archivo,system-ui,sans-serif;color:#fff}
-#app{position:fixed;inset:0;max-width:520px;margin:auto;overflow:hidden}
-.slide{position:absolute;inset:0;padding:64px 26px 96px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateX(40px) scale(.98);transition:.55s cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;width:100%;max-width:100dvw;overflow:hidden;overscroll-behavior:none;background:#12002e;font-family:Archivo,system-ui,sans-serif;color:#fff}
+#app{position:fixed;top:0;bottom:0;left:0;right:0;width:100dvw;max-width:min(520px,100dvw);margin-inline:auto;overflow:hidden;box-sizing:border-box}
+#slides{position:absolute;inset:0;width:100%;overflow:hidden}
+.slide{position:absolute;inset:0;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden;padding:64px 26px 96px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateX(40px) scale(.98);transition:.55s cubic-bezier(.22,1,.36,1)}
 .slide.on{opacity:1;pointer-events:auto;transform:none}
 .slide::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-180px;top:-120px;background:rgba(255,255,255,.14)}
 .slide::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:22px 22px;opacity:.35;pointer-events:none}
 .slide>*{position:relative;z-index:2}
-.k{font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px;opacity:.85}
+.k{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.85;max-width:100%;overflow:visible;white-space:normal;overflow-wrap:break-word;padding-right:.2em;line-height:1.6}
+.k.brand{font-size:clamp(11px,3.6vw,13px);letter-spacing:.08em}
 h1,h2{font-family:"Archivo Black",Archivo,sans-serif;line-height:.92;text-transform:uppercase;letter-spacing:-.02em}
 h1{font-size:clamp(52px,15vw,84px)}h2{font-size:clamp(40px,12vw,68px)}
 .big{font-family:"Archivo Black";font-size:clamp(64px,20vw,110px);line-height:.9}
@@ -59,6 +61,7 @@ body.paused #paused{display:block}
 .sharegrid a,.sharegrid button{border:0;border-radius:99px;padding:13px 6px;font:900 14px Archivo;text-align:center;text-decoration:none;background:#160033;color:#fff;cursor:pointer}
 #out{max-height:46vh;overflow-y:auto;padding-bottom:8px}
 @media(prefers-reduced-motion:reduce){.slide,.slide.on>*,#codebg span,.bubble,.bars2 i{animation:none!important;transition:none!important}}
+@media(max-width:520px){.slide{padding:56px 20px 88px}h1{font-size:clamp(42px,13vw,62px)}h2{font-size:clamp(36px,11vw,56px)}.big{font-size:clamp(54px,17vw,92px)}.sub{font-size:17px;max-width:100%}.bubble{max-width:94%}.k.brand{font-size:12px;letter-spacing:.06em}}
 </style></head><body><main id="app"><div id="codebg" aria-hidden="true"></div><div id="bars"></div><div id="paused">⏸ PAUSED</div><div id="slides"></div>
 <button class="nav l" aria-label="Previous"></button><button class="nav r" aria-label="Next"></button>
 <div id="hint">Tap to continue →</div><button id="music" aria-label="Play music" aria-pressed="false" title="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></main>
@@ -85,7 +88,7 @@ function releaseHold(){if(!holding)return;holding=false;paused=false;document.bo
 function build(){codeBg();assignSlugs();
  const top=S.top,months=S.months.slice(-6),maxM=Math.max(...months.map(m=>m[1]));
  const defs=[
-  {bg:'linear-gradient(160deg,#5b00d6,#ff2e88)',html:`<p class="k">ѕαмкιєℓ.∂єν presents</p><h1>Your<br>2026<br>Wrapped</h1><div class="bubble">omo, we talked a LOT 😂</div><p class="sub">565 people. One group chat. Zero chill.</p>`},
+  {bg:'linear-gradient(160deg,#5b00d6,#ff2e88)',html:`<p class="k brand">ѕαмкιєℓ.∂єν presents</p><h1>Your<br>2026<br>Wrapped</h1><div class="bubble">omo, we talked a LOT 😂</div><p class="sub">565 people. One group chat. Zero chill.</p>`},
   {bg:'linear-gradient(160deg,#ff6a00,#ffb300)',html:`<p class="k">Total messages</p><div class="big" data-count="${S.total}">0</div><p class="sub">messages across ${S.activeDays} active days. That is a whole novel, but make it chaos.</p><div class="bubble me">dey play 😭</div>`},
   {bg:'linear-gradient(160deg,#007a4d,#00c853)',html:`<p class="k">The people</p><div class="big" data-count="${S.members}">0</div><p class="sub">members showed up. Peak hour? <b>9PM</b> — ${fmt(S.peakHour[1])} messages when everybody should be resting.</p>`},
   {bg:'linear-gradient(160deg,#12002e,#5b00d6)',html:`<p class="k">Biggest day ever</p><h2>20 Dec<br>2026</h2><div class="big" data-count="${S.peakDay[1]}">0</div><p class="sub">messages in ONE day. December alone did ${fmt(S.peakMonth[1])}. Una no dey tire?</p>`},
@@ -217,10 +220,11 @@ function download(p,rank,pct){
 function wrap(x,t,px,py,mw,lh){let words=t.split(' '),line='';for(const w of words){if(x.measureText(line+w).width>mw&&line){x.fillText(line,px,py);py+=lh;line=''}line+=w+' '}x.fillText(line,px,py)}
 /* Drift Phonk instrumental (SigmaMusicArt, Pixabay License) */
 const musicBtn=document.getElementById('music');
-const track=new Audio('/music/drift-phonk.mp3');track.loop=true;track.volume=0.18;track.preload='auto';
+const track=new Audio('/music/drift-phonk.mp3');track.loop=true;track.volume=0.18;track.preload='auto';track.autoplay=true;track.muted=false;track.setAttribute('playsinline','');
 let userOff=false;
 function setMusicUI(on){musicBtn.classList.toggle('on',on);musicBtn.setAttribute('aria-pressed',on);musicBtn.setAttribute('aria-label',on?'Mute music':'Play music');musicBtn.title=on?'Mute music':'Play music'}
-function startMusic(){if(userOff)return;track.play().then(()=>setMusicUI(true)).catch(()=>setMusicUI(false))}
+function startMusic(){if(userOff||!track.paused)return;const p=track.play();if(p)p.then(()=>setMusicUI(true)).catch(()=>setMusicUI(false))}
+startMusic();addEventListener('DOMContentLoaded',startMusic);addEventListener('load',startMusic);addEventListener('pageshow',startMusic);document.addEventListener('visibilitychange',()=>{if(!document.hidden)startMusic()});
 ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#music'))return;startMusic()},{passive:true}));
 musicBtn.onclick=function(){if(!track.paused){userOff=true;track.pause();setMusicUI(false)}else{userOff=false;startMusic()}};
 fetch('/stats.json').then(r=>r.json()).then(d=>{renameAll(d);S=d;build()});
