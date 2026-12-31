@@ -8,6 +8,12 @@ module.exports=(req,res)=>{
  if(['6920','pac-man'].includes(slug)){res.setHeader('location','/u/pacman');return res.status(308).send('')}
  if(slug==='cyber-active'){res.setHeader('location','/u/cyberactive');return res.status(308).send('')}
  if(slug==='emerald-2'){res.setHeader('location','/u/emerald');return res.status(308).send('')}
+ if(['emmanuel-090-designs','44th-being'].includes(slug)){res.setHeader('location','/u/44th-studio');return res.status(308).send('')}
+ if(slug==='zo-ro-black-chain'){res.setHeader('location','/u/zoro');return res.status(308).send('')}
+ if(slug==='konversant-precious-csc'){res.setHeader('location','/u/konversant-precious');return res.status(308).send('')}
+ if(slug==='mitchio-sen'){res.setHeader('location','/u/mitchio');return res.status(308).send('')}
+ if(slug==='mannie-csc'){res.setHeader('location','/u/mannie');return res.status(308).send('')}
+ if(slug==='you'){res.setHeader('location','/');return res.status(308).send('')}
  if(slug==='44th-being'){res.setHeader('location','/u/44th-studio');return res.status(308).send('')}
  if(slug==='7494'){res.setHeader('location','/u/fwesh');return res.status(308).send('')}
  if(['eke','samkiel-2','samkiel-3','7158','samkiel-dev'].includes(slug)){res.setHeader('location','/u/samkiel');return res.status(308).send('')}

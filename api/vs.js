@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path');
 function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-const ALIAS={'4825':'richdev','samuel-ezekiel':'richdev','6920':'pacman','pac-man':'pacman','cyber-active':'cyberactive','emerald-2':'emerald','44th-being':'44th-studio','7494':'fwesh','eke':'samkiel','samkiel-2':'samkiel','samkiel-3':'samkiel','7158':'samkiel','samkiel-dev':'samkiel'};
+const ALIAS={'4825':'richdev','samuel-ezekiel':'richdev','6920':'pacman','pac-man':'pacman','cyber-active':'cyberactive','emerald-2':'emerald','44th-being':'44th-studio','emmanuel-090-designs':'44th-studio','zo-ro-black-chain':'zoro','konversant-precious-csc':'konversant-precious','mitchio-sen':'mitchio','mannie-csc':'mannie','7494':'fwesh','eke':'samkiel','samkiel-2':'samkiel','samkiel-3':'samkiel','7158':'samkiel','samkiel-dev':'samkiel'};
 function members(){
  let stats;try{stats=JSON.parse(fs.readFileSync(path.join(process.cwd(),'stats.json'),'utf8'))}catch{stats={membersList:[]}}
  const REN={'Samkiel':'rich dev','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel','Pac Man▪️':'Pac Man','Cyberactive😈':'Cyberactive','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'Emerald'};
