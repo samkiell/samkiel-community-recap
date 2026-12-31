@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Analytics · ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="Full community analytics: messages, members, peak hours, top members and more.">
+<link rel="canonical" href="https://recap.samkiel.dev/analytics"><meta name="theme-color" content="#12071f">
+<meta property="og:title" content="Analytics · ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="25,465 messages · 565 people · peak 9pm. Full community analytics."><meta property="og:image" content="https://recap.samkiel.dev/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#12071f;color:#fff;font-family:Inter,system-ui,sans-serif;padding:18px 14px 40px;overflow-x:hidden}
+.wrap{max-width:1080px;margin:auto;min-width:0}h1,h2{font-family:"Space Grotesk",Inter,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-weight:800}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.02;margin:10px 0 4px}.sub{opacity:.75;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:16px 0}
+.card{background:#1d0b33;border:1px solid #ffffff22;border-radius:16px;padding:14px;min-width:0}
+.k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}.v{font-family:"Space Grotesk";font-size:clamp(22px,4vw,32px);font-weight:700;margin-top:4px}.d{font-size:12px;opacity:.7;margin-top:2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.cols{grid-template-columns:1fr}}
+h2{font-size:18px;margin-bottom:10px}.bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}
+.bar span:first-child{width:74px;flex:none;opacity:.85}.track{flex:1;background:#ffffff18;border-radius:99px;height:12px;overflow:hidden;min-width:0}
+.fill{height:100%;background:linear-gradient(90deg,#ff2e88,#ff7a2f);border-radius:99px}.bar b{width:58px;text-align:right;flex:none}
+.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.cell{border-radius:8px;padding:7px 2px;text-align:center;font-size:10px;background:#ff2e88}
+.cell b{display:block;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;text-align:right;border-bottom:1px solid #ffffff14;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal;word-break:break-word}th{opacity:.6;font-size:11px;text-transform:uppercase}
+a{color:#ffb3d1}input,button{font:inherit;border-radius:12px;border:1px solid #ffffff33;background:#1d0b33;color:#fff;padding:11px 13px}
+button{background:#ff2e88;border:0;font-weight:800;cursor:pointer}.row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}input{flex:1;min-width:180px}
+#hits a{display:block;padding:9px 4px;border-bottom:1px solid #ffffff14;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#ffffff14;border-radius:99px;padding:6px 10px;font-size:12px}
+ol{padding-left:20px;font-size:13px;line-height:1.9}section{margin-top:10px}
+@media(max-width:720px){.heat{grid-template-columns:repeat(6,1fr)}}</style></head><body><div class="wrap">
+<div class="top"><span class="brand">ѕαмкιєℓ.∂єν</span><a href="/">← Back to Wrapped</a></div>
+<h1>Community analytics</h1><p class="sub" id="range">Loading…</p>
+<div class="row"><input id="q" placeholder="Search a member, jump to their recap" autocomplete="off"><button id="csv">Export CSV</button></div>
+<div id="hits"></div>
+<div class="grid" id="kpis"></div>
+<div class="cols">
+<section class="card"><h2>Month by month</h2><div id="months"></div></section>
+<section class="card"><h2>Weekday</h2><div id="weekdays"></div></section>
+</div>
+<section class="card"><h2>Activity by hour <span style="opacity:.6;font-size:12px">WAT, darker = louder</span></h2><div class="heat" id="hours"></div></section>
+<section class="card"><h2>Top 20 members</h2><div style="overflow-x:auto"><table id="top20"></table></div></section>
+<div class="cols">
+<section class="card"><h2>Night owls</h2><ol id="owls"></ol></section>
+<section class="card"><h2>Media kings</h2><ol id="media"></ol></section>
+<section class="card"><h2>Top words</h2><div class="chips" id="words"></div></section>
+<section class="card"><h2>Top emojis</h2><div class="chips" id="emojis"></div></section>
+</div>
+<p class="sub" style="margin-top:16px">Aggregate stats only, no raw chat. ѕαмкιєℓ.∂єν Wrapped 2026.</p>
+</div><script>
+const fmt=n=>Number(n).toLocaleString('en-NG');
+function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'user-$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
+let S;
+fetch('/stats.json').then(r=>r.json()).then(d=>{S=d;let seen={};d.membersList.forEach(m=>{let b=slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k});
+const words=d.membersList.reduce((a,m)=>a+m.words,0);
+range.textContent=`${d.start} to ${d.end} · peak day ${d.peakDay[0]} (${fmt(d.peakDay[1])} messages)`;
+kpis.innerHTML=[['Messages',d.total,'all time'],['Members',d.members,'people in chat'],['Active days',d.activeDays,'days with messages'],['Words tracked',words,'top 250 members'],['Media',d.media,'photos and videos'],['Stickers',d.stickers,''],['Voice notes',d.voice,''],['Links',d.links,'shared'],['Deleted',d.deleted,'messages'],['Peak hour',((d.peakHour[0]+11)%12+1)+(d.peakHour[0]>=12?'pm':'am'),fmt(d.peakHour[1])+' messages'],['Peak month','Dec 2026',fmt(d.peakMonth[1])+' messages'],['Avg / active day',Math.round(d.total/d.activeDays),'messages']]
+.map(x=>`<div class="card"><div class="k">${x[0]}</div><div class="v">${typeof x[1]==='number'?fmt(x[1]):x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+const bars=(el,rows)=>{let mx=Math.max(...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${Math.max(2,r[1]/mx*100)}%"></div></div><b>${fmt(r[1])}</b></div>`).join('')};
+const mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+bars(months,d.months.filter(m=>m[1]>10).map(m=>[mn[+m[0].slice(5)-1]+' '+m[0].slice(2,4),m[1]]));
+bars(weekdays,d.weekdays);
+let hm=Math.max(...d.hours);
+hours.innerHTML=d.hours.map((v,h)=>`<div class="cell" style="background:rgba(255,46,136,${.12+v/hm*.88})" title="${h}:00, ${fmt(v)}">${((h+11)%12+1)+(h>=12?'pm':'am')}<b>${fmt(v)}</b></div>`).join('');
+document.getElementById('top20').innerHTML='<tr><th>#</th><th>Member</th><th>Msgs</th><th>Days</th><th>Words</th><th>Media</th></tr>'+d.membersList.slice(0,20).map((m,i)=>`<tr><td>${i+1}</td><td><a href="/u/${m.slug}">${m.name}</a></td><td>${fmt(m.count)}</td><td>${m.activeDays}</td><td>${fmt(m.words)}</td><td>${fmt(m.media)}</td></tr>`).join('');
+owls.innerHTML=d.nightOwls.map(m=>`<li>${m.name}, ${fmt(m.night)} night messages</li>`).join('');
+media.innerHTML=d.mediaKings.map(m=>`<li>${m.name}, ${fmt(m.media)} media</li>`).join('');
+wordsEl=document.getElementById('words');wordsEl.innerHTML=d.topWords.map(w=>`<span class="chip">${w[0]} · ${fmt(w[1])}</span>`).join('');
+emojis.innerHTML=d.topEmojis.map(w=>`<span class="chip">${w[0]} ${fmt(w[1])}</span>`).join('');
+});
+q.oninput=()=>{let v=q.value.trim().toLowerCase();if(!S||v.length<2){hits.innerHTML='';return}
+hits.innerHTML=S.membersList.filter(m=>m.name.toLowerCase().includes(v)).slice(0,8).map(m=>`<a href="/u/${m.slug}">${m.name} · ${fmt(m.count)} messages →</a>`).join('')||'<p class="sub">No match.</p>'};
+csv.onclick=()=>{if(!S)return;let rows=[['rank','name','slug','messages','active_days','words','media','night','peak_hour','first','last'],...S.membersList.map((m,i)=>[i+1,m.name,m.slug,m.count,m.activeDays,m.words,m.media,m.night,m.peakHour,m.first,m.last])];
+let blob=new Blob([rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='samkiel-recap-analytics.csv';a.click()};
+</script></body></html>
