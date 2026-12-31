@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="25,465 messages. 565 people. One community. Your 2026 Wrapped.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<meta property="og:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="25,465 messages. 565 people. Check your recap."><meta property="og:url" content="https://recap.samkiel.dev"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#12002e;font-family:Archivo,system-ui,sans-serif;color:#fff}
 #app{position:fixed;inset:0;max-width:520px;margin:auto;overflow:hidden}
@@ -38,7 +38,29 @@ input{width:100%;border:0;border-radius:16px;padding:16px;font:900 17px Archivo;
 .confetti{position:absolute;top:-20px;width:10px;height:16px;z-index:4;animation:fall linear forwards;border-radius:3px}
 .count{display:flex;gap:10px;margin-top:20px}.count div{flex:1;background:rgba(0,0,0,.28);border-radius:16px;padding:14px 6px;text-align:center;font-weight:900}.count span{display:block;font-family:'Archivo Black';font-size:34px}
 @media(max-height:650px){.slide{padding-top:48px}h2{font-size:42px}.big{font-size:64px}}
-</style></head><body><main id="app"><div id="bars"></div><div id="slides"></div>
+
+#codebg{position:absolute;inset:-40px;z-index:1;pointer-events:none;overflow:hidden}
+#codebg span{position:absolute;font-family:ui-monospace,Menlo,monospace;font-weight:900;color:rgba(255,255,255,.13);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(14px) rotate(3deg)}}
+.slide{z-index:2}.slide.from-r{transform:translateX(70px) scale(.97)}.slide.from-l{transform:translateX(-70px) scale(.97)}
+.slide.on>*{animation:rise .65s cubic-bezier(.22,1,.36,1) both}
+.slide.on>*:nth-child(2){animation-delay:.08s}.slide.on>*:nth-child(3){animation-delay:.16s}.slide.on>*:nth-child(4){animation-delay:.24s}.slide.on>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+body.paused #bars i.cur b{animation-play-state:paused}
+#paused{position:absolute;top:74px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:99px;font-weight:900;font-size:12px;letter-spacing:.14em;display:none}
+body.paused #paused{display:block}
+.ripple{position:absolute;width:18px;height:18px;border:3px solid #fff;border-radius:50%;z-index:35;pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(5);opacity:0}}
+.searchwrap{position:relative;z-index:50}
+#suggest,#csuggest{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;color:#160033;border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 rgba(0,0,0,.28);display:none;max-height:264px;overflow-y:auto}
+#suggest button,#csuggest button{display:flex;justify-content:space-between;width:100%;border:0;background:#fff;padding:14px 16px;font:900 16px Archivo;cursor:pointer;text-align:left}
+#suggest button.sel,#suggest button:hover,#csuggest button.sel,#csuggest button:hover{background:#f1eaff}
+#suggest mark{background:#ffe45e;border-radius:3px}
+.sharegrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.sharegrid a,.sharegrid button{border:0;border-radius:99px;padding:13px 6px;font:900 14px Archivo;text-align:center;text-decoration:none;background:#160033;color:#fff;cursor:pointer}
+#out{max-height:46vh;overflow-y:auto;padding-bottom:8px}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on>*,#codebg span,.bubble,.bars2 i{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"><div id="codebg" aria-hidden="true"></div><div id="bars"></div><div id="paused">⏸ PAUSED</div><div id="slides"></div>
 <button class="nav l" aria-label="Previous"></button><button class="nav r" aria-label="Next"></button>
 <div id="hint">Tap to continue →</div><button id="music" aria-label="Play music" aria-pressed="false" title="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></main>
 <script>
@@ -46,12 +68,22 @@ const fmt=n=>n.toLocaleString('en-US');
 const CHANNEL='https://whatsapp.com/channel/0029VbAhWo3C6Zvf2t4Rne0h';
 const RENAMES={'Samkiel':'Rich Dev','Eke (¤_¤)':'samkiel · +234 ••• 7158','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};
 function renameAll(o){if(Array.isArray(o))o.forEach(renameAll);else if(o&&typeof o==='object'){if(o.name&&RENAMES[o.name])o.name=RENAMES[o.name];Object.values(o).forEach(renameAll)}}
-let S,idx=0,timer;
+let S,idx=0,timer,timerStart=0,timerLeft=7000,paused=false,dir=1,holdT,holding=false;const SLIDE_MS=7000;
 const slidesEl=document.getElementById('slides'),barsEl=document.getElementById('bars');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function count(el,to){let t0=performance.now();function f(t){let p=Math.min(1,(t-t0)/1200);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function count(el,to){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to);return}let t0=performance.now();function f(t){let p=Math.min(1,(t-t0)/1200);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 function rain(host,emojis){for(let i=0;i<26;i++){let s=document.createElement('span');s.className='rain';s.textContent=emojis[i%emojis.length];s.style.left=Math.random()*96+'%';s.style.animationDuration=(2.4+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
-function build(){
+
+function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'user-$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
+function assignSlugs(){let seen={};S.membersList.forEach(m=>{let b=slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k})}
+function shareUrl(m){return 'https://recap.samkiel.dev/u/'+m.slug}
+function fuzzy(q,name){q=q.toLowerCase();name=name.toLowerCase();if(name.includes(q))return 100-q.length;let i=0,score=0;for(const c of name){if(c===q[i]){score++;i++;if(i===q.length)return score}}return -1}
+function codeBg(){const syms=['</>','{}',';','=>','</','/>','{ }','();','const','dev','<div>','==='];const h=document.getElementById('codebg');h.innerHTML=Array.from({length:34},(_,i)=>`<span style="left:${(i*37)%100}%;top:${(i*53)%100}%;font-size:${16+(i%5)*10}px;animation-delay:${i*.35}s;opacity:${.5+(i%4)*.15}">${esc(syms[i%syms.length])}</span>`).join('')}
+addEventListener('pointermove',e=>{const h=document.getElementById('codebg');if(h)h.style.transform=`translate(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-14}px)`});
+function schedule(ms){clearTimeout(timer);timerLeft=ms;timerStart=Date.now();if(idx<window._defs.length-1&&!window._defs[idx].personal&&!paused)timer=setTimeout(()=>go(idx+1),ms)}
+function pauseHold(){if(holding)return;holding=true;paused=true;document.body.classList.add('paused');timerLeft=Math.max(0,timerLeft-(Date.now()-timerStart));clearTimeout(timer)}
+function releaseHold(){if(!holding)return;holding=false;paused=false;document.body.classList.remove('paused');schedule(timerLeft||SLIDE_MS)}
+function build(){codeBg();assignSlugs();
  const top=S.top,months=S.months.slice(-6),maxM=Math.max(...months.map(m=>m[1]));
  const defs=[
   {bg:'linear-gradient(160deg,#5b00d6,#ff2e88)',html:`<p class="k">ѕαмкιєℓ.∂єν presents</p><h1>Your<br>2026<br>Wrapped</h1><div class="bubble">omo, we talked a LOT 😂</div><p class="sub">565 people. One group chat. Zero chill.</p>`},
@@ -74,53 +106,102 @@ function build(){
     <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)} · ${S.nightOwls[0].night} night msgs</span>
     <span class="chip">📅 Loudest weekday: ${S.weekdays[0][0]}</span></div>`},
   {bg:'linear-gradient(160deg,#12002e,#ff2e88)',personal:true,html:`<p class="k">Your turn</p><h2>Find your<br>Wrapped</h2><p class="sub">Search your name or last 4 digits.</p>
-    <input id="q" placeholder="e.g. Rich Dev, samkiel or 6920" autocomplete="off"><button class="btn" id="go">Show my recap</button><div id="out"></div>`},
+    <div class="searchwrap"><input id="q" placeholder="Start typing your name or last 4 digits" autocomplete="off" role="combobox" aria-expanded="false"><div id="suggest" role="listbox"></div></div><button class="btn" id="go">Show my recap</button><div id="out"></div>`},
   {bg:'linear-gradient(160deg,#ff2e88,#5b00d6)',rain:['🔥','😂','🎉','💜'],confetti:true,final:true,html:`<p class="k">That's a wrap</p><h1>See you<br>in 2027</h1><div class="bubble">same group, louder energy 🔥</div>
    <div class="count"><div><span id="cd-d">–</span>days</div><div><span id="cd-h">–</span>hours</div><div><span id="cd-m">–</span>mins</div></div>
    <p class="sub">2027 Wrapped loading… bigger group, bigger chaos.</p>
    <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community on WhatsApp</a>
    <button class="btn" onclick="go(0)">↺ Replay</button>
-   <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.samkiel.cv · made with love & drift phonk 🎶</p>`}
+   <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.samkiel.dev · made with love & drift phonk 🎶</p>`}
  ];
  slidesEl.innerHTML=defs.map(d=>`<section class="slide" style="background:${d.bg}">${d.html}</section>`).join('');
  barsEl.innerHTML=defs.map(()=>'<i><b></b></i>').join('');
  window._defs=defs;
- document.querySelector('.nav.r').onclick=e=>{if(e.target.closest('input,button:not(.nav)'))return;go(idx+1)};
- document.querySelector('.nav.l').onclick=()=>go(idx-1);
- let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{let d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(idx+(d<0?1:-1))});
- addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
- go(0);
+ let navUsed=false;
+ document.querySelector('.nav.r').onclick=()=>{if(holding)return;dir=1;go(idx+1)};
+ document.querySelector('.nav.l').onclick=()=>{if(holding)return;dir=-1;go(idx-1)};
+ let x0,y0,dragEl=null;
+ addEventListener('pointerdown',e=>{if(e.target.closest('input,button,a,#suggest,#music'))return;x0=e.clientX;y0=e.clientY;
+  const r=document.createElement('span');r.className='ripple';r.style.left=(e.clientX-9)+'px';r.style.top=(e.clientY-9)+'px';document.getElementById('app').appendChild(r);setTimeout(()=>r.remove(),600);
+  holdT=setTimeout(pauseHold,260)});
+ addEventListener('pointermove',e=>{if(x0==null||holding)return;let d=e.clientX-x0;if(Math.abs(d)>12){clearTimeout(holdT);dragEl=document.querySelector('.slide.on');if(dragEl)dragEl.style.transform=`translateX(${d*.55}px)`}});
+ const endPtr=e=>{clearTimeout(holdT);if(dragEl)dragEl.style.transform='';let wasHold=holding;releaseHold();
+  if(x0!=null&&!wasHold){let d=(e.clientX??x0)-x0;if(Math.abs(d)>55){dir=d<0?1:-1;go(idx+dir)}}x0=null;dragEl=null};
+ addEventListener('pointerup',endPtr);addEventListener('pointercancel',endPtr);
+ addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key==='ArrowRight'||e.key===' '){dir=1;go(idx+1)}if(e.key==='ArrowLeft'){dir=-1;go(idx-1)}});
+ go(0);routeUser();
 }
+
+function routeUser(){const m=location.pathname.match(/^\/u\/([^/]+)/);if(!m)return;const p=S.membersList.find(x=>x.slug===decodeURIComponent(m[1]));if(!p)return;
+ const pi=window._defs.findIndex(d=>d.personal);dir=1;go(pi);showPerson(p,true)}
 function go(n){
  const slides=[...document.querySelectorAll('.slide')];idx=Math.max(0,Math.min(slides.length-1,n));
- slides.forEach((s,i)=>s.classList.toggle('on',i===idx));
+ slides.forEach((s,i)=>{s.classList.toggle('on',i===idx);if(i!==idx)s.className='slide '+(dir>0?'from-r':'from-l')});
  [...barsEl.children].forEach((b,i)=>{b.className=i<idx?'done':i===idx?'cur':'';b.innerHTML='<b></b>'});
  slides[idx].querySelectorAll('[data-count]').forEach(el=>count(el,+el.dataset.count));
  if(window._defs[idx].rain)rain(slides[idx],window._defs[idx].rain);
  if(window._defs[idx].confetti)confetti(slides[idx]);
  if(window._defs[idx].final)countdown();
  if(window._defs[idx].personal)wirePersonal();
- clearTimeout(timer);if(idx<slides.length-1&&!window._defs[idx].personal)timer=setTimeout(()=>go(idx+1),7000);
+ schedule(SLIDE_MS);
  document.getElementById('hint').textContent=idx===slides.length-1?'The end 💜':'Tap to continue →';
 }
 function confetti(host){const cols=['#ff2e88','#ffb300','#00c853','#fff','#5b00d6','#25d366'];for(let i=0;i<90;i++){let s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*98+'%';s.style.background=cols[i%cols.length];s.style.animationDuration=(2.2+Math.random()*2.6)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';s.style.transform='rotate('+Math.random()*360+'deg)';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 let cdTimer;function countdown(){clearInterval(cdTimer);const tick=()=>{let diff=Math.max(0,new Date('2027-01-01T00:00:00+01:00')-Date.now());let d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60;const set=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};set('cd-d',d);set('cd-h',h);set('cd-m',m)};tick();cdTimer=setInterval(tick,30000)}
-function wirePersonal(){
- const q=document.getElementById('q'),out=document.getElementById('out');if(!q||q._w)return;q._w=1;
- const run=()=>{const v=q.value.trim().toLowerCase();if(!v)return;
-  const p=S.membersList.find(m=>m.name.toLowerCase().includes(v));
-  if(!p){out.innerHTML='<div class="bubble">No match. Try your name or last 4 digits.</div>';return}
-  const rank=S.membersList.indexOf(p)+1,pct=Math.max(1,Math.round(rank/S.members*100));
-  out.innerHTML=`<div class="card" id="pcard"><p class="k" style="color:#5b00d6">ѕαмкιєℓ.∂єν Wrapped</p><h2 style="font-size:34px">${esc(p.name)}</h2>
+function showPerson(p,fromLink){
+ const out=document.getElementById('out');if(!out)return;
+ const rank=S.membersList.indexOf(p)+1,pct=Math.max(1,Math.round(rank/S.members*100)),url=shareUrl(p);
+ history.replaceState(null,'','/u/'+p.slug);
+ out.innerHTML=`${fromLink?`<div class="bubble">This is ${esc(p.name)} recap. In the community? <button class="btn" style="margin-top:8px" onclick="document.getElementById('q').focus();document.getElementById('q').scrollIntoView()">Check your own ↓</button></div>`:''}
+  <div class="card" id="pcard"><p class="k" style="color:#5b00d6">ѕαмкιєℓ.∂єν Wrapped</p><h2 style="font-size:34px">${esc(p.name)}</h2>
    <div class="big">${fmt(p.count)}</div><b>messages · rank #${rank} · top ${pct}%</b>
    <div class="grid"><div><span>${p.activeDays}</span>active days</div><div><span>${p.media}</span>media sent</div>
    <div><span>${fmt(p.words)}</span>words typed</div><div><span>${p.peakHour}:00</span>peak hour</div></div>
-   <p style="margin-top:12px;font-weight:900">recap.samkiel.cv</p></div>
+   <p style="margin-top:12px;font-weight:900">recap.samkiel.dev/u/${p.slug}</p></div>
+   <div class="sharegrid"><button id="copy">Copy link</button>
+   <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('My ѕαмкιєℓ.∂єν 2026 Wrapped: '+fmt(p.count)+' messages, rank #'+rank+' 🔥 '+url)}">WhatsApp</a>
+   <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent('My ѕαмкιєℓ.∂єν 2026 Wrapped: '+fmt(p.count)+' messages, rank #'+rank+' 🔥')}&url=${encodeURIComponent(url)}">Share on X</a></div>
    <button class="btn" id="dl">⬇ Download share card</button>
-   <a class="join" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('My ѕαмкιєℓ.∂єν 2026 Wrapped: '+fmt(p.count)+' messages, rank #'+rank+' 🔥 Check yours: https://recap.samkiel.cv')}">💬 Share on WhatsApp / Status</a>
+   <div class="searchwrap" style="margin-top:12px"><input id="cq" placeholder="Compare with a friend, start typing" autocomplete="off"><div id="csuggest"></div></div><div id="compare"></div>
    <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community</a>`;
-  document.getElementById('dl').onclick=()=>download(p,rank,pct);};
- document.getElementById('go').onclick=run;q.onkeydown=e=>{if(e.key==='Enter')run()};
+ document.getElementById('dl').onclick=()=>download(p,rank,pct);
+ document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(url);e.target.textContent='Copied ✓'}catch{e.target.textContent=url}};
+ wireSuggest(document.getElementById('cq'),document.getElementById('csuggest'),o=>{
+   const or=S.membersList.indexOf(o)+1;
+   document.getElementById('compare').innerHTML=`<div class="card"><b>Compare</b><div class="grid">
+   <div><span>${fmt(p.count)}</span>${esc(p.name)} · #${rank}</div><div><span>${fmt(o.count)}</span>${esc(o.name)} · #${or}</div>
+   <div><span>${p.activeDays}</span>your active days</div><div><span>${o.activeDays}</span>their active days</div></div>
+   <p style="margin-top:10px;font-weight:900">${p.count===o.count?'Dead heat 😂':(p.count>o.count?esc(p.name):esc(o.name))+' talked more by '+fmt(Math.abs(p.count-o.count))+' messages'}</p></div>`});
+ out.scrollIntoView&&out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function wireSuggest(q,box,onPick){
+ if(!q||q._w)return;q._w=1;let sel=-1,items=[];
+ const close=()=>{box.style.display='none';q.setAttribute('aria-expanded','false')};
+ const render=()=>{const v=q.value.trim().toLowerCase();
+  if(!v){let rec=[];try{rec=JSON.parse(localStorage.getItem('recapRecent')||'[]')}catch{}
+   items=rec.map(sl=>S.membersList.find(m=>m.slug===sl)).filter(Boolean);
+   if(!items.length)items=S.membersList.slice(0,6);}
+  else items=S.membersList.map(m=>[fuzzy(v,m.name),m]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]);
+  sel=items.length?0:-1;
+  box.innerHTML=items.length?items.map((m,i)=>`<button type="button" role="option" class="${i===sel?'sel':''}" data-i="${i}"><span>${esc(m.name)}</span><span>${fmt(m.count)}</span></button>`).join(''):'<button type="button">No match. Try last 4 digits.</button>';
+  box.style.display='block';q.setAttribute('aria-expanded','true');
+  box.querySelectorAll('button[data-i]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();pick(items[+b.dataset.i])});};
+ const pick=m=>{if(!m)return;q.value=m.name;close();
+  try{let rec=JSON.parse(localStorage.getItem('recapRecent')||'[]').filter(x=>x!==m.slug);rec.unshift(m.slug);localStorage.setItem('recapRecent',JSON.stringify(rec.slice(0,5)))}catch{}
+  onPick(m)};
+ q.addEventListener('input',render);q.addEventListener('focus',render);
+ q.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(items.length-1,sel+(e.key==='ArrowDown'?1:-1)));
+   box.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('sel',i===sel))}
+  else if(e.key==='Enter'){e.preventDefault();pick(items[sel]||items[0])}
+  else if(e.key==='Escape')close()});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.searchwrap'))close()});
+}
+function wirePersonal(){
+ const q=document.getElementById('q');if(!q||q._w)return;
+ wireSuggest(q,document.getElementById('suggest'),showPerson);
+ document.getElementById('go').onclick=()=>{const v=q.value.trim().toLowerCase();const p=S.membersList.find(m=>m.name.toLowerCase().includes(v))||S.membersList.map(m=>[fuzzy(v,m.name),m]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0])[0]?.[1];
+  if(p)showPerson(p);else document.getElementById('out').innerHTML='<div class="bubble">No match. Try your name or last 4 digits.</div>'};
 }
 function download(p,rank,pct){
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
@@ -131,17 +212,17 @@ function download(p,rank,pct){
  x.font='900 52px Archivo';x.fillText(`messages · rank #${rank} · top ${pct}%`,70,850);
  x.font='700 46px Archivo';x.fillText(`${p.activeDays} active days · ${p.media} media`,70,960);
  x.fillText(`${fmt(p.words)} words · peak ${p.peakHour}:00`,70,1040);
- x.font='900 48px Archivo';x.fillText('recap.samkiel.cv',70,1240);
+ x.font='900 48px Archivo';x.fillText('recap.samkiel.dev',70,1240);
  const a=document.createElement('a');a.download='samkiel-wrapped.png';a.href=c.toDataURL('image/png');a.click();
 }
 function wrap(x,t,px,py,mw,lh){let words=t.split(' '),line='';for(const w of words){if(x.measureText(line+w).width>mw&&line){x.fillText(line,px,py);py+=lh;line=''}line+=w+' '}x.fillText(line,px,py)}
 /* Drift Phonk instrumental (SigmaMusicArt, Pixabay License) */
 const musicBtn=document.getElementById('music');
-const track=new Audio('music/drift-phonk.mp3');track.loop=true;track.volume=0.18;track.preload='auto';
+const track=new Audio('/music/drift-phonk.mp3');track.loop=true;track.volume=0.18;track.preload='auto';
 let userOff=false;
 function setMusicUI(on){musicBtn.classList.toggle('on',on);musicBtn.setAttribute('aria-pressed',on);musicBtn.setAttribute('aria-label',on?'Mute music':'Play music');musicBtn.title=on?'Mute music':'Play music'}
 function startMusic(){if(userOff)return;track.play().then(()=>setMusicUI(true)).catch(()=>setMusicUI(false))}
 ['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#music'))return;startMusic()},{passive:true}));
 musicBtn.onclick=function(){if(!track.paused){userOff=true;track.pause();setMusicUI(false)}else{userOff=false;startMusic()}};
-fetch('stats.json').then(r=>r.json()).then(d=>{renameAll(d);S=d;build()});
+fetch('/stats.json').then(r=>r.json()).then(d=>{renameAll(d);S=d;build()});
 </script></body></html>
