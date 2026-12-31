@@ -6,7 +6,7 @@ function members(){
  let stats;try{stats=JSON.parse(fs.readFileSync(path.join(process.cwd(),'stats.json'),'utf8'))}catch{stats={membersList:[]}}
  const REN={'Samkiel':'rich dev','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel','Pac Man▪️':'Pac Man','Cyberactive😈':'Cyberactive','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'Emerald'};
  const SLUGS={'Samkiel':'richdev','Eke (¤_¤)':'samkiel','Pac Man▪️':'pacman','Cyberactive😈':'cyberactive','Emerald':'emerald','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'emerald','44th-studio':'44th-studio'};
- const disp=n=>REN[n]||(String(n).startsWith('fwesh')?'fwesh':(String(n).match(/^\+\d{3}\D*(\d{4})$/)||[])[1]||String(n).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,''));
+ const disp=n=>REN[n]||(String(n).startsWith('fwesh')?'fwesh':(()=>{const ph=String(n).match(/^\+(\d{3})\D*(\d{4})$/);return ph?'+'+ph[1]+' ••• '+ph[2]:null})()||String(n).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,''));
  const seen={};stats.membersList.forEach((m,i)=>{let b=SLUGS[m.name]||slugify(m.name),k=b,j=2;while(seen[k])k=b+'-'+(j++);seen[k]=1;m.slug=k;m.rank=i+1;m.name=disp(m.name)});
  return stats.membersList;
 }

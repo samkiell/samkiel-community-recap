@@ -34,7 +34,7 @@ body.first-slide #brandmark{opacity:0}
 input{width:100%;border:0;border-radius:16px;padding:16px;font:900 17px Inter;margin-top:18px;outline:none}
 .btn{border:0;border-radius:99px;padding:15px 20px;font:900 16px Inter;background:#160033;color:#fff;margin-top:12px;cursor:pointer;width:100%}
 .card{background:#fff;color:#160033;border-radius:26px;padding:18px;margin-top:14px;box-shadow:8px 8px 0 rgba(0,0,0,.25);width:100%}
-.card .big{font-size:52px;line-height:.95;margin-top:6px}.card .pname{text-transform:none;font-size:clamp(26px,8vw,34px);line-height:1.02;overflow-wrap:anywhere;margin-top:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grid div{background:#f1eaff;border-radius:14px;padding:10px 12px;font-weight:900;min-width:0;font-size:14px}.grid span{display:block;font-family:"Space Grotesk";font-size:22px}.plink{margin-top:12px;font-weight:900;font-size:15px;overflow-wrap:anywhere}
+.card .big{font-size:52px;line-height:.95;margin-top:6px}.card .pname{text-transform:none;font-size:clamp(26px,8vw,34px);line-height:1.02;overflow-wrap:anywhere;margin-top:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grid div{background:#f1eaff;border-radius:14px;padding:10px 12px;font-weight:900;min-width:0;font-size:14px}.grid span{display:block;font-family:"Space Grotesk";font-size:22px}.roast{margin:8px 0 0;font-weight:700;color:#5b00d6}.plink{margin-top:12px;font-weight:900;font-size:15px;overflow-wrap:anywhere}
 .slide>.rain{position:absolute;top:-40px;font-size:28px;animation:fall linear forwards;z-index:5;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
 .monthwrap{margin-top:34px}
 .monthhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:64px}
@@ -124,7 +124,7 @@ const fmtHour=h=>(((Number(h)%24)+11)%12+1)+((Number(h)%24)>=12?'pm':'am');
 const CHANNEL='https://whatsapp.com/channel/0029VbAhWo3C6Zvf2t4Rne0h';
 const RENAMES={'Samkiel':'rich dev','fwesh💎':'fwesh','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel','Pac Man▪️':'Pac Man','Cyberactive😈':'Cyberactive','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'Emerald'};
 const SLUG_OVERRIDES={'Samkiel':'richdev','Eke (¤_¤)':'samkiel','Pac Man▪️':'pacman','Cyberactive😈':'cyberactive','Emerald':'emerald','𝐄𝐌𝐄𝐑𝐀𝐋𝐃':'emerald','44th-studio':'44th-studio'};
-function renameAll(o){if(Array.isArray(o))o.forEach(renameAll);else if(o&&typeof o==='object'){if(o.name){if(RENAMES[o.name])o.name=RENAMES[o.name];else{const ph=String(o.name).match(/^\+\d{3}\D*(\d{4})$/);if(ph)o.name=ph[1];else o.name=String(o.name).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,'')}}Object.values(o).forEach(renameAll)}}
+function renameAll(o){if(Array.isArray(o))o.forEach(renameAll);else if(o&&typeof o==='object'){if(o.name){if(RENAMES[o.name])o.name=RENAMES[o.name];else{const ph=String(o.name).match(/^\+(\d{3})\D*(\d{4})$/);if(ph)o.name='+'+ph[1]+' ••• '+ph[2];else o.name=String(o.name).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,'')}}Object.values(o).forEach(renameAll)}}
 let S,idx=0,timer,timerStart=0,timerLeft=7000,paused=false,dir=1,holdT,holding=false;const SLIDE_MS=7000;
 const slidesEl=document.getElementById('slides'),barsEl=document.getElementById('bars');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -215,17 +215,17 @@ function build(){codeBg();assignSlugs();
  const monthChart=`<div class="monthwrap"><div class="monthhead"><span class="each">messages each month</span><div class="monthcallout"><span class="t">DECEMBER EXPLODED</span><span class="n">${fmt(months[months.length-1][1])} messages</span></div></div><div class="monthchart"><svg viewBox="0 0 350 300" role="img" aria-label="Messages by month, July to December"><polygon class="area" points="${areaPts}"/><polyline class="line" points="${linePts}"/>${pts.map((q,i)=>`<circle class="${i===pts.length-1?'peak':''}" cx="${q[0]}" cy="${q[1]}" r="${i===pts.length-1?8:6}"/>${i===pts.length-1?'':`<text class="val" x="${q[0]+(i===0?-2:i===4?-10:0)}" y="${q[1]-16}" text-anchor="middle">${fmt(months[i][1])}</text>`}<text class="mon" x="${q[0]}" y="292" text-anchor="middle">${MON[+months[i][0].slice(5)-1].toUpperCase()}</text>`).join('')}</svg></div></div>`;
  const defs=[
   {bg:'linear-gradient(160deg,#5b00d6,#ff2e88)',html:`<p class="k brand">ѕαмкιєℓ.∂єν presents</p><h1>Your<br>2026<br>Wrapped</h1><div class="bubble">omo, we talked a LOT 😂</div><p class="sub">${S.members} people. One group chat. Zero chill.</p>`},
-  {bg:'linear-gradient(160deg,#ff6a00,#ffb300)',html:`<p class="k">Total messages</p><div class="big" data-count="${S.total}">0</div><p class="sub">messages across ${S.activeDays} active days. That is a whole novel, but make it chaos.</p><div class="bubble me">dey play 😭</div>`},
-  {bg:'linear-gradient(160deg,#007a4d,#00c853)',html:`<p class="k">The people</p><div class="big" data-count="${S.members}">0</div><p class="sub">members showed up. Peak hour? <b>${fmtHour(S.peakHour[0])}</b> — ${fmt(S.peakHour[1])} messages when everybody should be resting.</p>`},
-  {bg:'linear-gradient(160deg,#12002e,#5b00d6)',html:`<p class="k">Biggest day ever</p><h2>20 Dec<br>2026</h2><div class="big" data-count="${S.peakDay[1]}">0</div><p class="sub">messages in ONE day. December alone did ${fmt(S.peakMonth[1])}. Una no dey tire?</p>`},
+  {bg:'linear-gradient(160deg,#ff6a00,#ffb300)',html:`<p class="k">Total messages</p><div class="big" data-count="${S.total}">0</div><p class="sub">messages across ${S.activeDays} active days. Nobody asked for a podcast, but here we are.</p><div class="bubble me">dey play 😭</div>`},
+  {bg:'linear-gradient(160deg,#007a4d,#00c853)',html:`<p class="k">The people</p><div class="big" data-count="${S.members}">0</div><p class="sub">members showed up. Peak hour? <b>${fmtHour(S.peakHour[0])}</b>, when everybody suddenly remembered the group exists. ${fmt(S.peakHour[1])} messages.</p>`},
+  {bg:'linear-gradient(160deg,#12002e,#5b00d6)',html:`<p class="k">Biggest day ever</p><h2>20 Dec<br>2026</h2><div class="big" data-count="${S.peakDay[1]}">0</div><p class="sub">messages in ONE day. December alone did ${fmt(S.peakMonth[1])}. December carried this community on its back.</p>`},
   {bg:'linear-gradient(160deg,#ff2e88,#ff6a00)',html:`<p class="k">Month by month</p><h2>It kept<br>getting louder</h2>${monthChart}`},
-  {bg:'linear-gradient(160deg,#ffb300,#ff2e88)',rain:['😂','😭','🔥','🌚'],html:`<p class="k">Top emoji</p><div class="big">😂</div><p class="sub">used ${fmt(S.topEmojis[0][1])} times. Followed by 😭 ${fmt(S.topEmojis[1][1])} and 🥲 ${fmt(S.topEmojis[2][1])}. This community is not okay (affectionate).</p>`},
-  {bg:'linear-gradient(160deg,#00a6a6,#007a4d)',html:`<p class="k">Media dump</p><div class="big" data-count="${S.media}">0</div><p class="sub">media files, ${fmt(S.stickers)} stickers, ${S.voice} voice notes, ${S.links} links. And ${S.deleted} deleted messages 👀 we saw nothing.</p>`},
-  {bg:'linear-gradient(160deg,#5b00d6,#12002e)',html:`<p class="k">Leaderboard podium</p><h2>Top<br>yappers</h2><div class="podium">
+  {bg:'linear-gradient(160deg,#ffb300,#ff2e88)',rain:['😂','😭','🔥','🌚'],html:`<p class="k">Top emoji</p><div class="big">😂</div><p class="sub">used ${fmt(S.topEmojis[0][1])} times. Followed by 😭 ${fmt(S.topEmojis[1][1])} and 🥲 ${fmt(S.topEmojis[2][1])}. Pain, but make it funny. This community is not okay (affectionate).</p>`},
+  {bg:'linear-gradient(160deg,#00a6a6,#007a4d)',html:`<p class="k">Media dump</p><div class="big" data-count="${S.media}">0</div><p class="sub">media files, gallery merchants. ${fmt(S.stickers)} stickers, ${S.voice} voice notes. ${S.links} links dropped, half of you are unpaid promoters. ${S.deleted} deleted messages, the evidence is gone 👀</p>`},
+  {bg:'linear-gradient(160deg,#5b00d6,#12002e)',html:`<p class="k">Leaderboard podium</p><h2>Top<br>yappers</h2><p class="sub">Pac Man did not come to play.</p><div class="podium">
     ${[1,0,2].map((j,k)=>`<div class="pod"><div class="who">${esc(lbName(top[j],j))}</div><div class="n">${fmt(top[j].count)}</div><div class="block" style="height:${[110,150,84][k]}px">${j+1}</div></div>`).join('')}</div>`},
   {bg:'linear-gradient(160deg,#ff6a00,#5b00d6)',html:`<p class="k">Leaderboard</p><h2>Hall of<br>fame</h2><div class="rows">${top.slice(3,10).map((p,i)=>`<div class="row"><span>${i+4}. ${esc(lbName(p,i+3))}</span><span>${fmt(p.count)}</span></div>`).join('')}</div>`},
   {bg:'linear-gradient(160deg,#007a4d,#ffb300)',html:`<p class="k">Awards night</p><h2>And the<br>winners are…</h2><div class="chips">
-    <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)}</span><span class="chip">📸 Media king: ${esc(S.mediaKings[0].name)}</span>
+    <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)}, sleep was available, they declined</span><span class="chip">📸 Media king: ${esc(S.mediaKings[0].name)}, gallery merchant</span>
     <span class="chip">📚 Longest talker: ${esc(S.longest[0].name)}</span><span class="chip">🗣️ Word of the year: “dey” ×${fmt(S.topWords[0][1])}</span></div>`},
   {bg:'linear-gradient(160deg,#ffb300,#007a4d)',rain:['🏆','🔥','😂'],html:`<p class="k">Top moments</p><h2>Moments<br>that carried</h2><div class="chips">
     <span class="chip">😂 Funniest / loudest day: 20 Dec · ${fmt(S.peakDay[1])} msgs</span>
@@ -237,7 +237,7 @@ function build(){codeBg();assignSlugs();
     <div class="searchwrap"><input id="q" placeholder="Start typing your name or last 4 digits" autocomplete="off" role="combobox" aria-expanded="false"><div id="suggest" role="listbox"></div></div><button class="btn" id="go">Show my recap</button><div id="out"></div>`},
   {bg:'linear-gradient(160deg,#ff2e88,#5b00d6)',rain:['🔥','😂','🎉','💜'],confetti:true,final:true,html:`<p class="k">That's a wrap</p><h1>See you<br>in 2027</h1><div class="bubble">same group, louder energy 🔥</div>
    <div class="count"><div><span id="cd-d">–</span>days</div><div><span id="cd-h">–</span>hours</div><div><span id="cd-m">–</span>mins</div></div>
-   <p class="sub">2027 Wrapped loading… bigger group, bigger chaos.</p>
+   <p class="sub">Same time next year. Try touching grass occasionally.</p>
    <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community on WhatsApp</a>
    <button class="btn" onclick="trk('replay',{});go(0)">↺ Replay</button>
    <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.ѕαмкιєℓ.∂єν · made with love & drift phonk 🎶</p>`}
@@ -388,7 +388,7 @@ function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)tr
  history.replaceState(null,'','/u/'+p.slug);
  out.innerHTML=`${fromLink?`<div class="bubble">This is ${esc(p.name)} recap. In the community? <button class="btn" style="margin-top:8px" onclick="document.getElementById('q').focus();document.getElementById('q').scrollIntoView()">Check your own ↓</button></div>`:''}
   <div class="card" id="pcard"><p class="k" style="color:#5b00d6">ѕαмкιєℓ.∂єν Wrapped</p><h2 class="pname">${esc(p.name)}</h2>
-   <div class="big">${fmt(p.count)}</div><b>messages · rank #${rank} · top ${pct}%</b>
+   <div class="big">${fmt(p.count)}</div><b>messages · rank #${rank} · top ${pct}%</b><p class="roast">${pct<=5?'chronically online, respectfully 😂':pct<=40?'solid group-chat citizen 🔥':'rare sighting, almost endangered 🌚'}</p>
    <div class="grid"><div><span>${p.activeDays}</span>active days</div><div><span>${p.media}</span>media sent</div>
    <div><span>${fmt(p.words)}</span>words typed</div><div><span>${fmtHour(p.peakHour)}</span>peak hour</div></div>
    <p class="plink">recap.ѕαмкιєℓ.∂єν/u/${p.slug}</p></div>
@@ -456,7 +456,7 @@ async function download(p,rank,pct,btn){
  tiles.forEach((t,i)=>{const tx=72+(i%2)*480,ty=830+Math.floor(i/2)*168;rr(tx,ty,456,144,34);x.fillStyle='rgba(255,255,255,.16)';x.fill();x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.font='700 62px "Space Grotesk"';x.fillText(t[0],tx+34,ty+72);x.font='800 29px Inter';x.fillStyle='rgba(255,255,255,.78)';x.fillText(t[1],tx+34,ty+116)});
  x.fillStyle='#fff';x.font='900 42px Inter';x.fillText('recap.samkiel.dev',72,1268);
  x.textAlign='right';x.font='800 32px Inter';x.fillStyle='rgba(255,255,255,.78)';x.fillText('check yours →',1008,1268);x.textAlign='left';
- const filename='[recap.samkiel.dev]_'+String(p.slug).replace(/-/g,'_')+'_wrapped.png';
+ const filename=String(p.slug).replace(/-/g,'_')+'_wrapped_(recap.samkiel.dev).png';
  const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const done=(msg,success)=>{if(btn){btn.textContent=success?'Saved ✓':msg;if(success){confettiBurst(btn);setTimeout(()=>{if(btn.isConnected)btn.textContent='⬇ Download share card'},1800)}}};
  c.toBlob(async blob=>{
