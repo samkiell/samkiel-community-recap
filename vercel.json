@@ -1,1 +1,66 @@
-{"functions": {"api/u.js": {"includeFiles": "{index.html,stats.json}"}}, "headers": [{"headers": [{"key": "Cache-Control", "value": "no-cache, must-revalidate"}], "source": "/"}, {"headers": [{"key": "Cache-Control", "value": "no-cache, must-revalidate"}], "source": "/index.html"}, {"headers": [{"key": "Cache-Control", "value": "no-cache, must-revalidate"}], "source": "/u/:slug"}], "rewrites": [{"destination": "/api/u?slug=:slug", "source": "/u/:slug"}, {"source": "/analytics", "destination": "/analytics.html"}]}
+{
+  "functions": {
+    "api/u.js": {
+      "includeFiles": "{index.html,stats.json}"
+    },
+    "api/vs.js": {
+      "includeFiles": "{index.html,stats.json}"
+    }
+  },
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ],
+      "source": "/"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ],
+      "source": "/index.html"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ],
+      "source": "/u/:slug"
+    },
+    {
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ],
+      "source": "/vs/:a/:b"
+    }
+  ],
+  "rewrites": [
+    {
+      "destination": "/api/u?slug=:slug",
+      "source": "/u/:slug"
+    },
+    {
+      "destination": "/api/vs?a=:a&b=:b",
+      "source": "/vs/:a/:b"
+    },
+    {
+      "destination": "/api/vs?digits=:digits",
+      "source": "/:digits(\\d{4}vs\\d{4})"
+    },
+    {
+      "source": "/analytics",
+      "destination": "/analytics.html"
+    }
+  ]
+}

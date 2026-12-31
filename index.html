@@ -26,7 +26,7 @@ h1{font-size:clamp(52px,15vw,84px)}h2{font-size:clamp(40px,12vw,68px)}
 #music{position:absolute;right:16px;top:28px;z-index:30;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:#fff;color:#160033;box-shadow:5px 5px 0 rgba(0,0,0,.3);cursor:pointer}#music span{display:flex;align-items:center;gap:3px;height:20px}#music i{display:block;width:3px;height:6px;border-radius:99px;background:currentColor;opacity:.4}#music.on{color:#ff2e88}:root{--beat:.350877s}#music.on i{opacity:1;animation:musicwave calc(var(--beat)*2) ease-in-out infinite}#music:not(.on) i{animation-play-state:paused}@keyframes musicwave{0%,100%{height:6px}50%{height:20px}}@media(prefers-reduced-motion:reduce){#music.on i{animation:none;height:14px}}
 #brandmark{transition:opacity .35s;position:absolute;left:18px;top:42px;z-index:30;pointer-events:none;font-family:Inter,"Noto Sans",system-ui,sans-serif;font-weight:900;font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.25);white-space:nowrap;padding-right:.35em}
 body.first-slide #brandmark{opacity:0}
-#hint{position:absolute;right:18px;bottom:24px;text-align:right;z-index:30;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+#hint{position:absolute;right:16px;bottom:24px;text-align:right;z-index:30;font-weight:900;font-size:11px;letter-spacing:.07em;text-transform:uppercase;opacity:.92;white-space:nowrap;max-width:calc(100vw - 32px)}
 .podium{display:flex;align-items:flex-end;gap:10px;margin-top:28px}
 .pod{flex:1;text-align:center}.pod .who{font-weight:900;font-size:13px;word-break:break-word;min-height:34px}.pod .n{font-family:"Space Grotesk";font-size:26px}
 .pod .block{margin-top:8px;border-radius:14px 14px 0 0;background:rgba(0,0,0,.28);display:grid;place-items:center;font-family:"Space Grotesk";font-size:34px}
@@ -116,7 +116,7 @@ body.personal-active .nav{width:13%}
 @media(max-width:520px){.slide{padding:56px 20px 88px}h1{font-size:clamp(42px,13vw,62px)}h2{font-size:clamp(36px,11vw,56px)}.big{font-size:clamp(54px,17vw,92px)}.sub{font-size:17px;max-width:100%}.bubble{max-width:94%}.k.brand{text-transform:none;font-size:12px;letter-spacing:.06em}}
 </style></head><body class="first-slide music-off"><main id="app"><div id="codebg" aria-hidden="true"></div><div id="bars"></div><div id="paused">⏸ PAUSED</div><div id="slides"></div>
 <button class="nav l" aria-label="Previous"></button><button class="nav r" aria-label="Next"></button>
-<div id="brandmark" aria-hidden="true">ѕαмкιєℓ.∂єν</div><div id="hint">Tap to continue →</div><button id="music" aria-label="Play music" aria-pressed="false" title="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></main>
+<div id="brandmark" aria-hidden="true">ѕαмкιєℓ.∂єν</div><div id="hint">Tap / swipe to continue →</div><button id="music" aria-label="Play music" aria-pressed="false" title="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></main>
 <script>
 const fmt=n=>n.toLocaleString('en-US');
 const fmtHour=h=>(((Number(h)%24)+11)%12+1)+((Number(h)%24)>=12?'pm':'am');
@@ -158,6 +158,46 @@ function shareText(p,rank,pct,url){
  ];
  let i;do{i=Math.floor(Math.random()*templates.length)}while(templates.length>1&&i===_lastShareTemplate);
  _lastShareTemplate=i;return templates[i];
+}
+
+let _lastVsTemplate=-1;
+function compareUrl(a,b){return 'https://recap.samkiel.dev/vs/'+a.slug+'/'+b.slug}
+function compareText(a,b,url){
+ const ra=S.membersList.indexOf(a)+1,rb=S.membersList.indexOf(b)+1,brand='ѕαмкιєℓ.∂єν';
+ const win=a.count===b.count?'dead heat':(a.count>b.count?a.name:b.name).toLowerCase()+' talked more';
+ const templates=[
+  `${a.name.toLowerCase()} vs ${b.name.toLowerCase()} 🔥 ${fmt(a.count)} vs ${fmt(b.count)} messages, ${win}. ${brand} wrapped battle: ${url}`,
+  `wrapped face-off 😂 rank #${ra} vs #${rb}, ${fmt(a.count)} vs ${fmt(b.count)} messages. who really carried ${brand}? ${url}`,
+  `${win} by ${fmt(Math.abs(a.count-b.count))} messages 👀 ${a.name.toLowerCase()} vs ${b.name.toLowerCase()} in ${brand}: ${url}`,
+  `no be small comparison o 😭 ${fmt(a.activeDays)} vs ${fmt(b.activeDays)} active days, ${fmt(a.media)} vs ${fmt(b.media)} media. ${brand}: ${url}`,
+  `${a.name.toLowerCase()} typed ${fmt(a.words)} words, ${b.name.toLowerCase()} typed ${fmt(b.words)} 🌚 ${brand} kept receipts: ${url}`,
+  `night owl check: ${fmt(a.night||0)} vs ${fmt(b.night||0)} night messages 😂 ${a.name.toLowerCase()} vs ${b.name.toLowerCase()}: ${url}`,
+  `rank #${ra} vs rank #${rb} 🔥 ${brand} wrapped comparison don land: ${url}`,
+  `check am yourself, ${a.name.toLowerCase()} vs ${b.name.toLowerCase()} no dey hide anything 👀 ${url}`
+ ];
+ let i;do{i=Math.floor(Math.random()*templates.length)}while(i===_lastVsTemplate);
+ _lastVsTemplate=i;return templates[i];
+}
+function renderCompare(p,o){
+ const rank=S.membersList.indexOf(p)+1,or=S.membersList.indexOf(o)+1,url=compareUrl(p,o);
+ const row=(label,av,bv,fmtv)=>{const aw=av>bv,bw=bv>av;return `<div style="${aw?'outline:3px solid #25d366;':''}"><span>${fmtv(av)}${aw?' 🏆':''}</span>${esc(p.name)} ${label}</div><div style="${bw?'outline:3px solid #25d366;':''}"><span>${fmtv(bv)}${bw?' 🏆':''}</span>${esc(o.name)} ${label}</div>`};
+ document.getElementById('compare').innerHTML=`<div class="card"><b>⚔️ ${esc(p.name)} vs ${esc(o.name)}</b><div class="grid">
+ ${row('messages',p.count,o.count,fmt)}
+ ${row('rank',-rank,-or,v=>'#'+Math.abs(v))}
+ ${row('active days',p.activeDays,o.activeDays,fmt)}
+ ${row('media',p.media,o.media,fmt)}
+ ${row('words',p.words,o.words,fmt)}
+ ${row('night msgs',p.night||0,o.night||0,fmt)}
+ </div><p style="margin-top:10px;font-weight:900">${p.count===o.count?'Dead heat 😂':(p.count>o.count?esc(p.name):esc(o.name))+' talked more by '+fmt(Math.abs(p.count-o.count))+' messages'}</p>
+ <p class="plink">recap.ѕαмкιєℓ.∂єν/vs/${p.slug}/${o.slug}</p>
+ <div class="sharegrid"><button id="vsCopy">Copy link</button><button id="vsNative">Share comparison</button>
+ <a id="vsWhatsApp" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a>
+ <a id="vsX" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet">Share on X</a></div></div>`;
+ const slug=p.slug+'/'+o.slug;
+ document.getElementById('vsWhatsApp').onclick=e=>{trk('share_click',{channel:'whatsapp',slug:'vs:'+slug});e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(compareText(p,o,url))};
+ document.getElementById('vsX').onclick=e=>{trk('share_click',{channel:'x',slug:'vs:'+slug});e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(compareText(p,o,url))};
+ document.getElementById('vsCopy').onclick=async e=>{trk('share_click',{channel:'copy',slug:'vs:'+slug});try{await navigator.clipboard.writeText(url);e.target.textContent='Copied ✓'}catch{e.target.textContent=url}};
+ document.getElementById('vsNative').onclick=async e=>{trk('share_click',{channel:'native',slug:'vs:'+slug});const t=compareText(p,o,url);try{if(navigator.share)await navigator.share({title:'ѕαмкιєℓ.∂єν Wrapped comparison',text:t});else{await navigator.clipboard.writeText(t);e.target.textContent='Copied ✓'}}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(t);e.target.textContent='Copied ✓'}catch{}}}};
 }
 function fuzzy(q,name){q=q.toLowerCase();name=name.toLowerCase();if(name.includes(q))return 100-q.length;let i=0,score=0;for(const c of name){if(c===q[i]){score++;i++;if(i===q.length)return score}}return -1}
 function codeBg(){document.getElementById('codebg').innerHTML=''}
@@ -220,11 +260,15 @@ function build(){codeBg();assignSlugs();
   x0=null;dragging=false;dragD=0;dragNeighbor=-1};
  addEventListener('pointerup',endPtr);addEventListener('pointercancel',endPtr);
  addEventListener('keydown',e=>{if(e.target.id==='q')return;if(e.key==='ArrowRight'||e.key===' '){dir=1;go(idx+1)}if(e.key==='ArrowLeft'){dir=-1;go(idx-1)}});
- go(0);routeUser();
+ go(0);routeUser();routeVs();
 }
 
 function routeUser(){const m=location.pathname.match(/^\/u\/([^/]+)/);if(!m)return;const p=S.membersList.find(x=>x.slug===decodeURIComponent(m[1]));if(!p)return;
  const pi=window._defs.findIndex(d=>d.personal);dir=1;go(pi);showPerson(p,true)}
+
+function routeVs(){const m=location.pathname.match(/^\/vs\/([^/]+)\/([^/]+)/);if(!m)return;const a=S.membersList.find(x=>x.slug===decodeURIComponent(m[1])),b=S.membersList.find(x=>x.slug===decodeURIComponent(m[2]));if(!a||!b)return;
+ const pi=window._defs.findIndex(d=>d.personal);dir=1;go(pi);showPerson(a,true);history.replaceState(null,'','/vs/'+a.slug+'/'+b.slug);renderCompare(a,b);
+ const c=document.getElementById('compare');if(c)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'center'}),350)}
 const REDUCED=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cubeBusy=false,cubeTimer=null,cubeTarget=null,dragNeighbor=-1;
 function cubeW(){const w=slidesEl.clientWidth||390;slidesEl.style.setProperty('--cube-w',w+'px');return w}
@@ -251,7 +295,7 @@ function activate(i){_maxSlide=Math.max(_maxSlide,i);trk('slide_view',{slide:i,t
   if(window._defs[i].final)countdown();
   if(window._defs[i].personal)wirePersonal();
   schedule(SLIDE_MS);
-  document.getElementById('hint').textContent=i===slides.length-1?'The end 💜':'Tap to continue →';
+  document.getElementById('hint').textContent=i===slides.length-1?'The end 💜':'Tap / swipe to continue →';
 }
 function settle(i){
   clearTimeout(cubeTimer);cubeBusy=false;cubeTarget=null;idx=i;
@@ -342,7 +386,7 @@ function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)tr
    <div class="grid"><div><span>${p.activeDays}</span>active days</div><div><span>${p.media}</span>media sent</div>
    <div><span>${fmt(p.words)}</span>words typed</div><div><span>${fmtHour(p.peakHour)}</span>peak hour</div></div>
    <p class="plink">recap.ѕαмкιєℓ.∂єν/u/${p.slug}</p></div>
-   <div class="sharegrid"><button id="copy">Copy share text</button><button id="nativeShare">Share</button>
+   <div class="sharegrid"><button id="copy">Copy link</button><button id="nativeShare">Share</button>
    <a id="shareWhatsApp" target="_blank" rel="noopener" href="https://wa.me/">WhatsApp</a>
    <a id="shareX" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet">Share on X</a></div>
    <button class="btn" id="dl">⬇ Download share card</button>
@@ -351,14 +395,9 @@ function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)tr
  document.getElementById('dl').onclick=e=>{trk('download_card',{slug:p.slug});download(p,rank,pct,e.currentTarget)};
  document.getElementById('shareWhatsApp').onclick=e=>{trk('share_click',{channel:'whatsapp',slug:p.slug});e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(shareText(p,rank,pct,url))};
  document.getElementById('shareX').onclick=e=>{trk('share_click',{channel:'x',slug:p.slug});e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText(p,rank,pct,url))};
- document.getElementById('copy').onclick=async e=>{trk('copy_link',{slug:p.slug});trk('share_click',{channel:'copy',slug:p.slug});const text=shareText(p,rank,pct,url);try{await navigator.clipboard.writeText(text);e.target.textContent='Copied ✓'}catch{e.target.textContent=text}};
+ document.getElementById('copy').onclick=async e=>{trk('copy_link',{slug:p.slug});trk('share_click',{channel:'copy',slug:p.slug});try{await navigator.clipboard.writeText(url);e.target.textContent='Copied ✓'}catch{e.target.textContent=url}};
  document.getElementById('nativeShare').onclick=async e=>{trk('share_click',{channel:'native',slug:p.slug});const text=shareText(p,rank,pct,url);try{if(navigator.share)await navigator.share({title:'ѕαмкιєℓ.∂єν Wrapped 2026',text});else{await navigator.clipboard.writeText(text);e.target.textContent='Copied ✓'}}catch(err){if(err&&err.name!=='AbortError'){try{await navigator.clipboard.writeText(text);e.target.textContent='Copied ✓'}catch{}}}};
- wireSuggest(document.getElementById('cq'),document.getElementById('csuggest'),o=>{trk('compare',{slug:o.slug});
-   const or=S.membersList.indexOf(o)+1;
-   document.getElementById('compare').innerHTML=`<div class="card"><b>Compare</b><div class="grid">
-   <div><span>${fmt(p.count)}</span>${esc(p.name)} · #${rank}</div><div><span>${fmt(o.count)}</span>${esc(o.name)} · #${or}</div>
-   <div><span>${p.activeDays}</span>your active days</div><div><span>${o.activeDays}</span>their active days</div></div>
-   <p style="margin-top:10px;font-weight:900">${p.count===o.count?'Dead heat 😂':(p.count>o.count?esc(p.name):esc(o.name))+' talked more by '+fmt(Math.abs(p.count-o.count))+' messages'}</p></div>`});
+ wireSuggest(document.getElementById('cq'),document.getElementById('csuggest'),o=>{trk('compare',{slug:o.slug});history.replaceState(null,'','/vs/'+p.slug+'/'+o.slug);renderCompare(p,o)});
  const slide=out.closest('.slide');if(slide&&!slide._scrollTrack){slide._scrollTrack=1;slide.addEventListener('scroll',()=>{const d=slide.scrollHeight-slide.clientHeight;if(d>0)_maxScroll=Math.max(_maxScroll,Math.round(slide.scrollTop/d*100))},{passive:true})}if(slide)requestAnimationFrame(()=>{const pc=document.getElementById('pcard')||out;slide.scrollTo({top:Math.max(0,slide.scrollTop+pc.getBoundingClientRect().top-84),behavior:'smooth'})});
 }
 function wireSuggest(q,box,onPick){
