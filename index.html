@@ -348,7 +348,7 @@ function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)tr
    <button class="btn" id="dl">⬇ Download share card</button>
    <div class="searchwrap" style="margin-top:12px"><input id="cq" placeholder="Compare with a friend, start typing" autocomplete="off"><div id="csuggest"></div></div><div id="compare"></div>
    <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community</a>`;
- document.getElementById('dl').onclick=()=>{trk('download_card',{slug:p.slug});download(p,rank,pct)};
+ document.getElementById('dl').onclick=e=>{trk('download_card',{slug:p.slug});download(p,rank,pct,e.currentTarget)};
  document.getElementById('shareWhatsApp').onclick=e=>{trk('share_click',{channel:'whatsapp',slug:p.slug});e.currentTarget.href='https://wa.me/?text='+encodeURIComponent(shareText(p,rank,pct,url))};
  document.getElementById('shareX').onclick=e=>{trk('share_click',{channel:'x',slug:p.slug});e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText(p,rank,pct,url))};
  document.getElementById('copy').onclick=async e=>{trk('copy_link',{slug:p.slug});trk('share_click',{channel:'copy',slug:p.slug});const text=shareText(p,rank,pct,url);try{await navigator.clipboard.writeText(text);e.target.textContent='Copied ✓'}catch{e.target.textContent=text}};
@@ -390,7 +390,7 @@ function wirePersonal(){
  document.getElementById('go').onclick=()=>{const v=q.value.trim().toLowerCase();const p=S.membersList.find(m=>m.name.toLowerCase().includes(v))||S.membersList.map(m=>[matchScore(m,v),m]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0])[0]?.[1];
   if(p)showPerson(p);else{trk('search',{found:false});document.getElementById('out').innerHTML='<div class="bubble">No match. Try your name or last 4 digits.</div>'}};
 }
-function download(p,rank,pct){
+function download(p,rank,pct,btn){
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#5b00d6');g.addColorStop(1,'#ff2e88');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  x.fillStyle='#fff';x.font='900 44px Inter';x.fillText('ѕαмкιєℓ.∂єν WRAPPED',70,130);
@@ -400,7 +400,28 @@ function download(p,rank,pct){
  x.font='700 46px Inter';x.fillText(`${p.activeDays} active days · ${p.media} media`,70,960);
  x.fillText(`${fmt(p.words)} words · peak ${fmtHour(p.peakHour)}`,70,1040);
  x.font='900 48px Inter';x.fillText('recap.ѕαмкιєℓ.∂єν',70,1240);
- const a=document.createElement('a');a.download='[recap.samkiel.dev]_'+String(p.slug).replace(/-/g,'_')+'_wrapped.png';a.href=c.toDataURL('image/png');a.click();
+ const filename='[recap.samkiel.dev]_'+String(p.slug).replace(/-/g,'_')+'_wrapped.png';
+ const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const done=msg=>{if(btn)btn.textContent=msg};
+ c.toBlob(async blob=>{
+  if(!blob){done('Could not create card, try again');return}
+  const file=new File([blob],filename,{type:'image/png'});
+  if(isIOS&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:'ѕαмкιєℓ.∂єν Wrapped 2026',text:shareText(p,rank,pct,shareUrl(p))});done('⬇ Download share card');return}
+   catch(err){if(err&&err.name==='AbortError'){done('⬇ Download share card');return}}
+  }
+  const blobUrl=URL.createObjectURL(blob);
+  if(isIOS){
+   const opened=window.open(blobUrl,'_blank');
+   if(opened){done('Long-press image to save');setTimeout(()=>URL.revokeObjectURL(blobUrl),60000);return}
+   const overlay=document.createElement('div');overlay.setAttribute('role','dialog');overlay.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,0,25,.96);overflow:auto;padding:18px;text-align:center;color:#fff;font:700 16px Inter,sans-serif';
+   overlay.innerHTML='<p style="margin:4px 0 14px">long-press the image, then tap “Add to Photos” or “Save Image”.</p><img alt="Wrapped share card" style="display:block;width:min(100%,520px);height:auto;margin:auto;border-radius:18px"><button type="button" style="margin:16px auto 4px;border:0;border-radius:99px;padding:12px 22px;background:#fff;color:#160033;font:900 15px Inter,sans-serif">Close</button>';
+   overlay.querySelector('img').src=blobUrl;
+   overlay.querySelector('button').onclick=()=>{overlay.remove();URL.revokeObjectURL(blobUrl)};
+   document.body.appendChild(overlay);done('Long-press image to save');return;
+  }
+  const a=document.createElement('a');a.download=filename;a.href=blobUrl;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);done('⬇ Download share card');
+ },'image/png');
 }
 function wrap(x,t,px,py,mw,lh){let words=t.split(' '),line='';for(const w of words){if(x.measureText(line+w).width>mw&&line){x.fillText(line,px,py);py+=lh;line=''}line+=w+' '}x.fillText(line,px,py)}
 /* Drift Phonk instrumental (SigmaMusicArt, Pixabay License) */
