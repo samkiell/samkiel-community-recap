@@ -400,7 +400,7 @@ function download(p,rank,pct){
  x.font='700 46px Inter';x.fillText(`${p.activeDays} active days · ${p.media} media`,70,960);
  x.fillText(`${fmt(p.words)} words · peak ${fmtHour(p.peakHour)}`,70,1040);
  x.font='900 48px Inter';x.fillText('recap.ѕαмкιєℓ.∂єν',70,1240);
- const a=document.createElement('a');a.download='samkiel-wrapped.png';a.href=c.toDataURL('image/png');a.click();
+ const a=document.createElement('a');a.download='[recap.samkiel.dev]_'+String(p.slug).replace(/-/g,'_')+'_wrapped.png';a.href=c.toDataURL('image/png');a.click();
 }
 function wrap(x,t,px,py,mw,lh){let words=t.split(' '),line='';for(const w of words){if(x.measureText(line+w).width>mw&&line){x.fillText(line,px,py);py+=lh;line=''}line+=w+' '}x.fillText(line,px,py)}
 /* Drift Phonk instrumental (SigmaMusicArt, Pixabay License) */
