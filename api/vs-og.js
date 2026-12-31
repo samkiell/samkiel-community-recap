@@ -1,5 +1,4 @@
 import { ImageResponse } from '@vercel/og';
-export const config = { runtime: 'edge' };
 const el = (type, style, children) => ({ type, props: { style, children }, key: null, $$typeof: Symbol.for('react.element') });
 export default function handler(req) {
   const q = new URL(req.url).searchParams;
