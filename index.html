@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-personal-card-spacing">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-animations-restored">
 <!--SOCIAL-META-START--><title>ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="25,465 messages. 565 people. One community. Your 2026 Wrapped. Check your recap."><link rel="canonical" href="https://recap.samkiel.dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:locale" content="en_US"><meta property="og:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="25,465 messages. 565 people. One community. Check your recap."><meta property="og:url" content="https://recap.samkiel.dev/"><meta property="og:image" content="https://recap.samkiel.dev/og.png"><meta property="og:image:secure_url" content="https://recap.samkiel.dev/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="samkiel.dev Wrapped 2026, 25,465 messages and 565 people"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta name="twitter:description" content="25,465 messages. 565 people. One community. Check your recap."><meta name="twitter:image" content="https://recap.samkiel.dev/og.png"><meta name="twitter:image:alt" content="samkiel.dev Wrapped 2026 recap card"><!--SOCIAL-META-END--><meta name="theme-color" content="#12002e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wrapped 2026"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;background:#12002e;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -35,7 +35,7 @@ input{width:100%;border:0;border-radius:16px;padding:16px;font:900 17px Inter;ma
 .btn{border:0;border-radius:99px;padding:15px 20px;font:900 16px Inter;background:#160033;color:#fff;margin-top:12px;cursor:pointer;width:100%}
 .card{background:#fff;color:#160033;border-radius:26px;padding:18px;margin-top:14px;box-shadow:8px 8px 0 rgba(0,0,0,.25);width:100%}
 .card .big{font-size:52px;line-height:.95;margin-top:6px}.card .pname{text-transform:none;font-size:clamp(26px,8vw,34px);line-height:1.02;overflow-wrap:anywhere;margin-top:4px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grid div{background:#f1eaff;border-radius:14px;padding:10px 12px;font-weight:900;min-width:0;font-size:14px}.grid span{display:block;font-family:"Space Grotesk";font-size:22px}.plink{margin-top:12px;font-weight:900;font-size:15px;overflow-wrap:anywhere}
-.rain{position:absolute;top:-40px;font-size:28px;animation:fall linear forwards;z-index:3}@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+.slide>.rain{position:absolute;top:-40px;font-size:28px;animation:fall linear forwards;z-index:5;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
 .monthwrap{margin-top:34px}
 .monthhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:64px}
 .monthhead .each{font-size:15px;font-weight:500;opacity:.95;padding-top:8px;white-space:nowrap}
@@ -53,7 +53,7 @@ input{width:100%;border:0;border-radius:16px;padding:16px;font:900 17px Inter;ma
 .bars2{display:flex;align-items:flex-end;gap:5px;height:150px;margin-top:26px}.bars2 i{flex:1;background:#fff;border-radius:8px 8px 0 0;min-height:5px;animation:grow .8s both}@keyframes grow{from{height:0}}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.chip{background:#fff;color:#160033;border-radius:99px;padding:10px 14px;font-weight:900}
 .join{display:block;text-align:center;text-decoration:none;background:#25d366;color:#062b16;border-radius:99px;padding:16px 20px;font:900 17px Inter;margin-top:14px;box-shadow:6px 6px 0 rgba(0,0,0,.3)}
-.confetti{position:absolute;top:-20px;width:10px;height:16px;z-index:4;animation:fall linear forwards;border-radius:3px}
+.slide>.confetti{position:absolute;top:-20px;width:10px;height:16px;z-index:5;animation:fall linear forwards;border-radius:3px;pointer-events:none}
 .count{display:flex;gap:10px;margin-top:20px}.count div{flex:1;background:rgba(0,0,0,.28);border-radius:16px;padding:14px 6px;text-align:center;font-weight:900}.count span{display:block;font-family:"Space Grotesk";font-size:34px}
 @media(max-height:650px){.slide{padding-top:48px}h2{font-size:42px}.big{font-size:64px}}
 
@@ -61,9 +61,12 @@ input{width:100%;border:0;border-radius:16px;padding:16px;font:900 17px Inter;ma
 #codebg span{position:absolute;font-family:ui-monospace,Menlo,monospace;font-weight:900;color:rgba(255,255,255,.20);animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(14px) rotate(3deg)}}
 .slide{z-index:2}.slide.from-r{transform:translateX(70px) scale(.97)}.slide.from-l{transform:translateX(-70px) scale(.97)}
-.slide.on>*{animation:rise .65s cubic-bezier(.22,1,.36,1) both}
+.slide.on>*:not(.rain):not(.confetti):not(.bubble):not(.bgpattern):not(.songbg){animation:rise .65s cubic-bezier(.22,1,.36,1) both}
 .slide.on>*:nth-child(2){animation-delay:.08s}.slide.on>*:nth-child(3){animation-delay:.16s}.slide.on>*:nth-child(4){animation-delay:.24s}.slide.on>*:nth-child(5){animation-delay:.32s}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.slide.on>.big{animation:rise .65s cubic-bezier(.22,1,.36,1) both,beatpulse calc(var(--beat)*2) ease-in-out infinite;transform-origin:left center}
+@keyframes beatpulse{0%,100%{scale:1}50%{scale:1.018}}
+body.music-off .slide.on>.big{animation-play-state:running,paused}
 body.paused #bars i.cur b{animation-play-state:paused}
 #paused{position:absolute;top:74px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:99px;font-weight:900;font-size:12px;letter-spacing:.14em;display:none}
 body.paused #paused{display:block}
@@ -83,13 +86,15 @@ body.paused #paused{display:block}
 .slide.personal .sub{font-size:15px;margin-top:8px}
 .slide.personal input{margin-top:12px;padding:14px 16px;font-size:16px}
 .slide.personal .btn{padding:13px 18px;margin-top:10px}
-.pnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.pnav .btn{margin-top:0}
-body.personal-active .nav,body.personal-active #hint{display:none}
+/* personal slide keeps normal tap zones, narrowed so search/card stay usable */
+body.personal-active .nav{width:13%}
+.slide.personal{touch-action:pan-y}
 .slide.personal .songbg{display:none}
-@media(prefers-reduced-motion:reduce){.slide,.slide.on>*,#codebg span,.bubble,.bars2 i{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on>*,#codebg span,.bubble,.bars2 i,.slide>.rain,.slide>.confetti,.slide>.floatsyms span{animation:none!important;transition:none!important}}
 
-.slide.on>.bgpattern,.slide.on>.songbg{animation:none}
+.slide.on>.bgpattern,.slide.on>.songbg,.slide.on>.floatsyms{animation:none}
+.slide>.floatsyms{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.slide>.floatsyms span{position:absolute;font-family:ui-monospace,Menlo,monospace;font-weight:900;color:rgba(255,255,255,.16);animation:drift 12s ease-in-out infinite alternate}
 .slide>.bgpattern{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .slide>.bgpattern span{position:absolute;right:-24%;bottom:-9%;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:clamp(330px,118vw,560px);line-height:.78;letter-spacing:-.22em;color:rgba(255,255,255,.17);white-space:nowrap;transform:rotate(-8deg);animation:watermarkdrift 16s ease-in-out infinite alternate}
 @keyframes watermarkdrift{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(-6deg) translateY(-16px)}}
@@ -123,7 +128,7 @@ let S,idx=0,timer,timerStart=0,timerLeft=7000,paused=false,dir=1,holdT,holding=f
 const slidesEl=document.getElementById('slides'),barsEl=document.getElementById('bars');
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function count(el,to){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to);return}let t0=performance.now();function f(t){let p=Math.min(1,(t-t0)/1200);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-function rain(host,emojis){for(let i=0;i<26;i++){let s=document.createElement('span');s.className='rain';s.textContent=emojis[i%emojis.length];s.style.left=Math.random()*96+'%';s.style.animationDuration=(2.4+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
+function rain(host,emojis){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<26;i++){let s=document.createElement('span');s.className='rain';s.textContent=emojis[i%emojis.length];s.style.left=Math.random()*96+'%';s.style.animationDuration=(2.4+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 
 function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
 function assignSlugs(){let seen={};S.membersList.forEach(m=>{if(m.slug){seen[m.slug]=1;return}let b=slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+k).toLowerCase()})}
@@ -136,7 +141,7 @@ function schedule(ms){clearTimeout(timer);timerLeft=ms;timerStart=Date.now();if(
 function pauseHold(){if(holding)return;holding=true;paused=true;document.body.classList.add('paused');timerLeft=Math.max(0,timerLeft-(Date.now()-timerStart));clearTimeout(timer)}
 function releaseHold(){if(!holding)return;holding=false;paused=false;document.body.classList.remove('paused');schedule(timerLeft||SLIDE_MS)}
 function build(){codeBg();assignSlugs();
- const top=S.top,months=S.months.slice(-6),maxM=Math.max(...months.map(m=>m[1]));
+ const top=S.top,lbName=(p,j)=>/^\+\d{3}/.test(S._lbNames[j]||'')?S._lbNames[j]:p.name,months=S.months.slice(-6),maxM=Math.max(...months.map(m=>m[1]));
  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  const pts=months.map((m,i)=>[14+i*64.4,262-(m[1]/maxM)*244]);
  const linePts=pts.map(q=>q.join(',')).join(' ');
@@ -151,8 +156,8 @@ function build(){codeBg();assignSlugs();
   {bg:'linear-gradient(160deg,#ffb300,#ff2e88)',rain:['😂','😭','🔥','🌚'],html:`<p class="k">Top emoji</p><div class="big">😂</div><p class="sub">used ${fmt(S.topEmojis[0][1])} times. Followed by 😭 ${fmt(S.topEmojis[1][1])} and 🥲 ${fmt(S.topEmojis[2][1])}. This community is not okay (affectionate).</p>`},
   {bg:'linear-gradient(160deg,#00a6a6,#007a4d)',html:`<p class="k">Media dump</p><div class="big" data-count="${S.media}">0</div><p class="sub">media files, ${fmt(S.stickers)} stickers, ${S.voice} voice notes, ${S.links} links. And ${S.deleted} deleted messages 👀 we saw nothing.</p>`},
   {bg:'linear-gradient(160deg,#5b00d6,#12002e)',html:`<p class="k">Leaderboard podium</p><h2>Top<br>yappers</h2><div class="podium">
-    ${[1,0,2].map((j,k)=>`<div class="pod"><div class="who">${esc(top[j].name)}</div><div class="n">${fmt(top[j].count)}</div><div class="block" style="height:${[110,150,84][k]}px">${j+1}</div></div>`).join('')}</div>`},
-  {bg:'linear-gradient(160deg,#ff6a00,#5b00d6)',html:`<p class="k">Leaderboard</p><h2>Hall of<br>fame</h2><div class="rows">${top.slice(3,10).map((p,i)=>`<div class="row"><span>${i+4}. ${esc(p.name)}</span><span>${fmt(p.count)}</span></div>`).join('')}</div>`},
+    ${[1,0,2].map((j,k)=>`<div class="pod"><div class="who">${esc(lbName(top[j],j))}</div><div class="n">${fmt(top[j].count)}</div><div class="block" style="height:${[110,150,84][k]}px">${j+1}</div></div>`).join('')}</div>`},
+  {bg:'linear-gradient(160deg,#ff6a00,#5b00d6)',html:`<p class="k">Leaderboard</p><h2>Hall of<br>fame</h2><div class="rows">${top.slice(3,10).map((p,i)=>`<div class="row"><span>${i+4}. ${esc(lbName(p,i+3))}</span><span>${fmt(p.count)}</span></div>`).join('')}</div>`},
   {bg:'linear-gradient(160deg,#007a4d,#ffb300)',html:`<p class="k">Awards night</p><h2>And the<br>winners are…</h2><div class="chips">
     <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)}</span><span class="chip">📸 Media king: ${esc(S.mediaKings[0].name)}</span>
     <span class="chip">📚 Longest talker: ${esc(S.longest[0].name)}</span><span class="chip">🗣️ Word of the year: “dey” ×${fmt(S.topWords[0][1])}</span></div>`},
@@ -163,7 +168,7 @@ function build(){codeBg();assignSlugs();
     <span class="chip">🌙 Night owl: ${esc(S.nightOwls[0].name)} · ${S.nightOwls[0].night} night msgs</span>
     <span class="chip">📅 Loudest weekday: ${S.weekdays[0][0]}</span></div>`},
   {bg:'linear-gradient(160deg,#12002e,#ff2e88)',personal:true,html:`<p class="k">Your turn</p><h2>Find your<br>Wrapped</h2><p class="sub">Search your name or last 4 digits.</p>
-    <div class="searchwrap"><input id="q" placeholder="Start typing your name or last 4 digits" autocomplete="off" role="combobox" aria-expanded="false"><div id="suggest" role="listbox"></div></div><button class="btn" id="go">Show my recap</button><div id="out"></div><div class="pnav"><button class="btn" onclick="dir=-1;go(idx-1)">← Back</button><button class="btn" onclick="dir=1;go(idx+1)">Continue →</button></div>`},
+    <div class="searchwrap"><input id="q" placeholder="Start typing your name or last 4 digits" autocomplete="off" role="combobox" aria-expanded="false"><div id="suggest" role="listbox"></div></div><button class="btn" id="go">Show my recap</button><div id="out"></div>`},
   {bg:'linear-gradient(160deg,#ff2e88,#5b00d6)',rain:['🔥','😂','🎉','💜'],confetti:true,final:true,html:`<p class="k">That's a wrap</p><h1>See you<br>in 2027</h1><div class="bubble">same group, louder energy 🔥</div>
    <div class="count"><div><span id="cd-d">–</span>days</div><div><span id="cd-h">–</span>hours</div><div><span id="cd-m">–</span>mins</div></div>
    <p class="sub">2027 Wrapped loading… bigger group, bigger chaos.</p>
@@ -171,7 +176,8 @@ function build(){codeBg();assignSlugs();
    <button class="btn" onclick="trk('replay',{});go(0)">↺ Replay</button>
    <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.ѕαмкιєℓ.∂єν · made with love & drift phonk 🎶</p>`}
  ];
- const pat=si=>'<div class="bgpattern" aria-hidden="true"><span style="transform:rotate('+(-8+(si%3)*2)+'deg)">&lt;/&gt;</span></div>';
+ const SYMS=['{}',';','=>','();','const','===','<div>','dev'];
+ const pat=si=>'<div class="bgpattern" aria-hidden="true"><span style="transform:rotate('+(-8+(si%3)*2)+'deg)">&lt;/&gt;</span></div><div class="floatsyms" aria-hidden="true">'+SYMS.map((t,i)=>'<span style="left:'+((i*37+si*13)%92)+'%;top:'+((i*29+si*7)%88)+'%;font-size:'+(15+(i%4)*7)+'px;animation-delay:'+(i*.6)+'s">'+esc(t)+'</span>').join('')+'</div>';
  const song='<div class="songbg" aria-hidden="true"><div class="n">♪</div><div class="wave">'+[14,26,34,20,30,16,28,22,34,18,26,14].map((h,i)=>`<i style="height:${h}px;animation-delay:${(-i*0.175438).toFixed(3)}s"></i>`).join('')+'</div><div class="t">♫ Drift Phonk</div></div>';
  slidesEl.innerHTML=defs.map((d,si)=>`<section class="slide${d.personal?' personal':''}" style="background:${d.bg}">${pat(si)}${song}${d.html}</section>`).join('');
  barsEl.innerHTML=defs.map(()=>'<i><b></b></i>').join('');
@@ -181,10 +187,10 @@ function build(){codeBg();assignSlugs();
  document.querySelector('.nav.l').onclick=()=>{if(holding||Date.now()<suppressClickUntil)return;dir=-1;go(idx-1)};
  let x0,y0,dragging=false,dragD=0,suppressClickUntil=0;
  document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',e=>{if(Date.now()<suppressClickUntil){e.stopImmediatePropagation();e.preventDefault()}},true));
- addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.slide.personal'))return;if(e.target.closest&&e.target.closest('input,button:not(.nav),a,#suggest,#csuggest,#music'))return;x0=e.clientX;y0=e.clientY;dragging=false;dragD=0;dragNeighbor=-1;
+ addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('input,button:not(.nav),a,#suggest,#csuggest,#music'))return;x0=e.clientX;y0=e.clientY;dragging=false;dragD=0;dragNeighbor=-1;
   const r=document.createElement('span');r.className='ripple';r.style.left=(e.clientX-9)+'px';r.style.top=(e.clientY-9)+'px';document.getElementById('app').appendChild(r);setTimeout(()=>r.remove(),600);
   holdT=setTimeout(pauseHold,260)});
- addEventListener('pointermove',e=>{if(x0==null||holding)return;let d=e.clientX-x0;if(Math.abs(d)>10){clearTimeout(holdT);dragging=true;dragD=d;cubeDrag(d)}});
+ addEventListener('pointermove',e=>{if(x0==null||holding)return;let d=e.clientX-x0,dy=e.clientY-y0;if(!dragging&&Math.abs(dy)>Math.abs(d)&&Math.abs(dy)>10){x0=null;clearTimeout(holdT);return}if(Math.abs(d)>10){clearTimeout(holdT);dragging=true;dragD=d;cubeDrag(d)}});
  const endPtr=e=>{clearTimeout(holdT);let wasHold=holding;releaseHold();
   if(dragging){suppressClickUntil=Date.now()+350;cubeDragEnd(dragD)}
   x0=null;dragging=false;dragD=0;dragNeighbor=-1};
@@ -300,7 +306,7 @@ function cubeDragEnd(d){
     cubeTimer=setTimeout(()=>settle(idx),360);
   }
 }
-function confetti(host){const cols=['#ff2e88','#ffb300','#00c853','#fff','#5b00d6','#25d366'];for(let i=0;i<90;i++){let s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*98+'%';s.style.background=cols[i%cols.length];s.style.animationDuration=(2.2+Math.random()*2.6)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';s.style.transform='rotate('+Math.random()*360+'deg)';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
+function confetti(host){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#ff2e88','#ffb300','#00c853','#fff','#5b00d6','#25d366'];for(let i=0;i<90;i++){let s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*98+'%';s.style.background=cols[i%cols.length];s.style.animationDuration=(2.2+Math.random()*2.6)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';s.style.transform='rotate('+Math.random()*360+'deg)';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 let cdTimer;function countdown(){clearInterval(cdTimer);const tick=()=>{let diff=Math.max(0,new Date('2027-01-01T00:00:00+01:00')-Date.now());let d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60;const set=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};set('cd-d',d);set('cd-h',h);set('cd-m',m)};tick();cdTimer=setInterval(tick,30000)}
 function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)trk('search',{found:true});
  const out=document.getElementById('out');if(!out)return;
@@ -402,5 +408,5 @@ addEventListener('pagehide',()=>{trk('session_end',{slide:_maxSlide,total:(windo
 trk('page_open',{});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.join');if(a)trk('join_click',{where:idx>=((window._defs||[]).length-1)?'final':'personal'})},true);
 
-fetch('/stats.json').then(r=>r.json()).then(d=>{S=d;assignSlugs();renameAll(d);build()});
+fetch('/stats.json').then(r=>r.json()).then(d=>{S=d;d._lbNames=d.top.map(t=>t.name);assignSlugs();renameAll(d);build()});
 </script></body></html>
