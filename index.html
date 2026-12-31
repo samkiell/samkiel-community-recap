@@ -54,6 +54,7 @@ input{width:100%;border:0;border-radius:16px;padding:16px;font:900 17px Inter;ma
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.chip{background:#fff;color:#160033;border-radius:99px;padding:10px 14px;font-weight:900}
 .join{display:block;text-align:center;text-decoration:none;background:#25d366;color:#062b16;border-radius:99px;padding:16px 20px;font:900 17px Inter;margin-top:14px;box-shadow:6px 6px 0 rgba(0,0,0,.3)}
 .slide>.confetti{position:absolute;top:-20px;width:10px;height:16px;z-index:5;animation:fall linear forwards;border-radius:3px;pointer-events:none}
+.dlconfetti{position:fixed;z-index:10000;pointer-events:none;will-change:transform,opacity}
 .count{display:flex;gap:10px;margin-top:20px}.count div{flex:1;background:rgba(0,0,0,.28);border-radius:16px;padding:14px 6px;text-align:center;font-weight:900}.count span{display:block;font-family:"Space Grotesk";font-size:34px}
 @media(max-height:650px){.slide{padding-top:48px}h2{font-size:42px}.big{font-size:64px}}
 
@@ -374,6 +375,11 @@ function cubeDragEnd(d){
     cubeTimer=setTimeout(()=>settle(idx),360);
   }
 }
+function confettiBurst(btn){if(!btn||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cols=['#ff2e88','#ffb300','#00c853','#fff','#7c4dff','#25d366','#00b0ff'];
+ for(let i=0;i<80;i++){const s=document.createElement('span');s.className='dlconfetti';const w=6+Math.random()*7,h=(i%4===0?w:10+Math.random()*10);s.style.width=w+'px';s.style.height=h+'px';s.style.left=(cx-w/2)+'px';s.style.top=(cy-h/2)+'px';s.style.background=cols[i%cols.length];s.style.borderRadius=i%4===0?'50%':'3px';document.body.appendChild(s);
+  const ang=Math.random()*Math.PI*2,dist=90+Math.random()*230,dx=Math.cos(ang)*dist,up=-(70+Math.random()*210),down=180+Math.random()*260,rot=(Math.random()*720-360),dur=950+Math.random()*750;
+  const anim=s.animate([{transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},{transform:`translate(${dx*.72}px,${up}px) rotate(${rot*.6}deg) scale(1)`,opacity:1,offset:.42},{transform:`translate(${dx}px,${up+down}px) rotate(${rot}deg) scale(.85)`,opacity:0}],{duration:dur,easing:'cubic-bezier(.17,.67,.35,1)',fill:'forwards'});
+  anim.onfinish=()=>s.remove();setTimeout(()=>s.remove(),dur+100)}}
 function confetti(host){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cols=['#ff2e88','#ffb300','#00c853','#fff','#5b00d6','#25d366'];for(let i=0;i<90;i++){let s=document.createElement('span');s.className='confetti';s.style.left=Math.random()*98+'%';s.style.background=cols[i%cols.length];s.style.animationDuration=(2.2+Math.random()*2.6)+'s';s.style.animationDelay=(Math.random()*1.4)+'s';s.style.transform='rotate('+Math.random()*360+'deg)';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 let cdTimer;function countdown(){clearInterval(cdTimer);const tick=()=>{let diff=Math.max(0,new Date('2027-01-01T00:00:00+01:00')-Date.now());let d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60;const set=(id,v)=>{let e=document.getElementById(id);if(e)e.textContent=v};set('cd-d',d);set('cd-h',h);set('cd-m',m)};tick();cdTimer=setInterval(tick,30000)}
 function showPerson(p,fromLink){trk('member_view',{slug:p.slug});if(!fromLink)trk('search',{found:true});
@@ -452,12 +458,12 @@ async function download(p,rank,pct,btn){
  x.textAlign='right';x.font='800 32px Inter';x.fillStyle='rgba(255,255,255,.78)';x.fillText('check yours →',1008,1268);x.textAlign='left';
  const filename='[recap.samkiel.dev]_'+String(p.slug).replace(/-/g,'_')+'_wrapped.png';
  const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const done=msg=>{if(btn)btn.textContent=msg};
+ const done=(msg,success)=>{if(btn){btn.textContent=success?'Saved ✓':msg;if(success){confettiBurst(btn);setTimeout(()=>{if(btn.isConnected)btn.textContent='⬇ Download share card'},1800)}}};
  c.toBlob(async blob=>{
   if(!blob){done('Could not create card, try again');return}
   const file=new File([blob],filename,{type:'image/png'});
   if(isIOS&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:'ѕαмкιєℓ.∂єν Wrapped 2026',text:shareText(p,rank,pct,shareUrl(p))});done('⬇ Download share card');return}
+   try{await navigator.share({files:[file],title:'ѕαмкιєℓ.∂єν Wrapped 2026',text:shareText(p,rank,pct,shareUrl(p))});done('⬇ Download share card',true);return}
    catch(err){if(err&&err.name==='AbortError'){done('⬇ Download share card');return}}
   }
   const blobUrl=URL.createObjectURL(blob);
@@ -470,7 +476,7 @@ async function download(p,rank,pct,btn){
    overlay.querySelector('button').onclick=()=>{overlay.remove();URL.revokeObjectURL(blobUrl)};
    document.body.appendChild(overlay);done('Long-press image to save');return;
   }
-  const a=document.createElement('a');a.download=filename;a.href=blobUrl;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);done('⬇ Download share card');
+  const a=document.createElement('a');a.download=filename;a.href=blobUrl;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);done('⬇ Download share card',true);
  },'image/png');
 }
 function wrap(x,t,px,py,mw,lh){let words=t.split(' '),line='';for(const w of words){if(x.measureText(line+w).width>mw&&line){x.fillText(line,px,py);py+=lh;line=''}line+=w+' '}x.fillText(line,px,py)}
