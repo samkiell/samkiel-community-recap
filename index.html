@@ -10,7 +10,7 @@
 .slide::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1px);background-size:22px 22px;opacity:.35;pointer-events:none}
 .slide>*{position:relative;z-index:2}
 .k{font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.85;max-width:100%;overflow:visible;white-space:normal;overflow-wrap:break-word;padding-right:.2em;line-height:1.6}
-.k.brand{font-size:clamp(11px,3.6vw,13px);letter-spacing:.08em}
+.k.brand{font-size:clamp(11px,3.6vw,13px);letter-spacing:.06em;font-family:Inter,"Noto Sans",system-ui,sans-serif;padding-right:.4em;overflow:visible}
 h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:.92;text-transform:uppercase;letter-spacing:-.02em}
 h1{font-size:clamp(52px,15vw,84px)}h2{font-size:clamp(40px,12vw,68px)}
 .big{font-family:"Space Grotesk";font-size:clamp(64px,20vw,110px);line-height:.9}
@@ -125,7 +125,7 @@ function build(){codeBg();assignSlugs();
    <p class="sub">2027 Wrapped loading… bigger group, bigger chaos.</p>
    <a class="join" href="${CHANNEL}" target="_blank" rel="noopener">💬 Join community on WhatsApp</a>
    <button class="btn" onclick="go(0)">↺ Replay</button>
-   <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.samkiel.dev · made with love & drift phonk 🎶</p>`}
+   <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.ѕαмкιєℓ.∂єν · made with love & drift phonk 🎶</p>`}
  ];
  const syms2=['</>','{}',';','=>','const','</','/>','{ }','();','<div>','===','dev'];
  const pat=si=>'<div class="bgpattern" aria-hidden="true">'+Array.from({length:26},(_,i)=>`<span style="left:${(i*41+si*13)%98}%;top:${(i*37+si*19)%96}%;font-size:${15+(i%5)*9}px;animation-delay:${(i%9)*.4}s;opacity:${.55+(i%4)*.15}">${esc(syms2[(i+si)%syms2.length])}</span>`).join('')+'</div>';
@@ -173,7 +173,7 @@ function showPerson(p,fromLink){
    <div class="big">${fmt(p.count)}</div><b>messages · rank #${rank} · top ${pct}%</b>
    <div class="grid"><div><span>${p.activeDays}</span>active days</div><div><span>${p.media}</span>media sent</div>
    <div><span>${fmt(p.words)}</span>words typed</div><div><span>${p.peakHour}:00</span>peak hour</div></div>
-   <p style="margin-top:12px;font-weight:900">recap.samkiel.dev/u/${p.slug}</p></div>
+   <p style="margin-top:12px;font-weight:900">recap.ѕαмкιєℓ.∂єν/u/${p.slug}</p></div>
    <div class="sharegrid"><button id="copy">Copy link</button>
    <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('My ѕαмкιєℓ.∂єν 2026 Wrapped: '+fmt(p.count)+' messages, rank #'+rank+' 🔥 '+url)}">WhatsApp</a>
    <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent('My ѕαмкιєℓ.∂єν 2026 Wrapped: '+fmt(p.count)+' messages, rank #'+rank+' 🔥')}&url=${encodeURIComponent(url)}">Share on X</a></div>
@@ -228,7 +228,7 @@ function download(p,rank,pct){
  x.font='900 52px Inter';x.fillText(`messages · rank #${rank} · top ${pct}%`,70,850);
  x.font='700 46px Inter';x.fillText(`${p.activeDays} active days · ${p.media} media`,70,960);
  x.fillText(`${fmt(p.words)} words · peak ${p.peakHour}:00`,70,1040);
- x.font='900 48px Inter';x.fillText('recap.samkiel.dev',70,1240);
+ x.font='900 48px Inter';x.fillText('recap.ѕαмкιєℓ.∂єν',70,1240);
  const a=document.createElement('a');a.download='samkiel-wrapped.png';a.href=c.toDataURL('image/png');a.click();
 }
 function wrap(x,t,px,py,mw,lh){let words=t.split(' '),line='';for(const w of words){if(x.measureText(line+w).width>mw&&line){x.fillText(line,px,py);py+=lh;line=''}line+=w+' '}x.fillText(line,px,py)}
