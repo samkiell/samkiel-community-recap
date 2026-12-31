@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-overflow-fix-2">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-watermark-5">
 <!--SOCIAL-META-START--><title>ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="25,465 messages. 565 people. One community. Your 2026 Wrapped. Check your recap."><link rel="canonical" href="https://recap.samkiel.dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:locale" content="en_US"><meta property="og:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="25,465 messages. 565 people. One community. Check your recap."><meta property="og:url" content="https://recap.samkiel.dev/"><meta property="og:image" content="https://recap.samkiel.dev/og.png"><meta property="og:image:secure_url" content="https://recap.samkiel.dev/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="samkiel.dev Wrapped 2026, 25,465 messages and 565 people"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta name="twitter:description" content="25,465 messages. 565 people. One community. Check your recap."><meta name="twitter:image" content="https://recap.samkiel.dev/og.png"><meta name="twitter:image:alt" content="samkiel.dev Wrapped 2026 recap card"><!--SOCIAL-META-END--><meta name="theme-color" content="#12002e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wrapped 2026"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;background:#12002e;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -24,7 +24,8 @@ h1{font-size:clamp(52px,15vw,84px)}h2{font-size:clamp(40px,12vw,68px)}
 #bars i.done b{width:100%}#bars i.cur b{animation:fill 7s linear forwards}@keyframes fill{to{width:100%}}
 .nav{position:absolute;top:0;bottom:0;width:32%;z-index:15;background:none;border:0;cursor:pointer}.nav.r{right:0}.nav.l{left:0}
 #music{position:absolute;right:16px;top:28px;z-index:30;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:#fff;color:#160033;box-shadow:5px 5px 0 rgba(0,0,0,.3);cursor:pointer}#music span{display:flex;align-items:center;gap:3px;height:20px}#music i{display:block;width:3px;height:6px;border-radius:99px;background:currentColor;opacity:.4}#music.on{color:#ff2e88}#music.on i{opacity:1;animation:musicwave 1s ease-in-out infinite}#music.on i:nth-child(2){animation-delay:.15s}#music.on i:nth-child(3){animation-delay:.3s}#music.on i:nth-child(4){animation-delay:.45s}#music.on i:nth-child(5){animation-delay:.6s}@keyframes musicwave{0%,100%{height:6px}50%{height:20px}}@media(prefers-reduced-motion:reduce){#music.on i{animation:none;height:14px}}
-#brandmark{position:absolute;left:18px;top:42px;z-index:30;pointer-events:none;font-family:Inter,"Noto Sans",system-ui,sans-serif;font-weight:900;font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.25);white-space:nowrap;padding-right:.35em}
+#brandmark{transition:opacity .35s;position:absolute;left:18px;top:42px;z-index:30;pointer-events:none;font-family:Inter,"Noto Sans",system-ui,sans-serif;font-weight:900;font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.25);white-space:nowrap;padding-right:.35em}
+body.first-slide #brandmark{opacity:0}
 #hint{position:absolute;left:18px;bottom:24px;z-index:30;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
 .podium{display:flex;align-items:flex-end;gap:10px;margin-top:28px}
 .pod{flex:1;text-align:center}.pod .who{font-weight:900;font-size:13px;word-break:break-word;min-height:34px}.pod .n{font-family:"Space Grotesk";font-size:26px}
@@ -65,17 +66,18 @@ body.paused #paused{display:block}
 @media(prefers-reduced-motion:reduce){.slide,.slide.on>*,#codebg span,.bubble,.bars2 i{animation:none!important;transition:none!important}}
 
 .slide.on>.bgpattern,.slide.on>.songbg{animation:none}
-.slide>.bgpattern{position:absolute;inset:-30px;z-index:1;pointer-events:none;overflow:hidden}
-.slide>.bgpattern span{position:absolute;font-family:ui-monospace,Menlo,monospace;font-weight:900;color:rgba(255,255,255,.24);text-shadow:0 1px 0 rgba(0,0,0,.08);animation:drift 14s ease-in-out infinite alternate;white-space:nowrap}
+.slide>.bgpattern{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.slide>.bgpattern span{position:absolute;right:-24%;bottom:-9%;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:clamp(330px,118vw,560px);line-height:.78;letter-spacing:-.22em;color:rgba(255,255,255,.17);white-space:nowrap;transform:rotate(-8deg);animation:watermarkdrift 16s ease-in-out infinite alternate}
+@keyframes watermarkdrift{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(-6deg) translateY(-16px)}}
 .slide>.songbg{position:absolute;right:18px;bottom:52px;z-index:1;pointer-events:none;text-align:right;opacity:.9}
 .slide>.songbg .wave{display:flex;align-items:flex-end;gap:3px;height:34px;justify-content:flex-end;margin-bottom:6px}
 .slide>.songbg .wave i{display:block;width:4px;border-radius:99px;background:rgba(255,255,255,.28);animation:songwave 1.6s ease-in-out infinite}
 .slide>.songbg .t{font-weight:900;font-size:11px;letter-spacing:.28em;color:rgba(255,255,255,.34);text-transform:uppercase}
 .slide>.songbg .n{position:absolute;right:2px;bottom:64px;font-size:44px;color:rgba(255,255,255,.16);animation:drift 10s ease-in-out infinite alternate}
 @keyframes songwave{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
-@media(prefers-reduced-motion:reduce){.slide>.bgpattern span,.slide>.songbg .wave i,.slide>.songbg .n{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.slide>.bgpattern span{animation:none!important}.slide>.bgpattern span,.slide>.songbg .wave i,.slide>.songbg .n{animation:none!important}}
 @media(max-width:520px){.slide{padding:56px 20px 88px}h1{font-size:clamp(42px,13vw,62px)}h2{font-size:clamp(36px,11vw,56px)}.big{font-size:clamp(54px,17vw,92px)}.sub{font-size:17px;max-width:100%}.bubble{max-width:94%}.k.brand{text-transform:none;font-size:12px;letter-spacing:.06em}}
-</style></head><body><main id="app"><div id="codebg" aria-hidden="true"></div><div id="bars"></div><div id="paused">⏸ PAUSED</div><div id="slides"></div>
+</style></head><body class="first-slide"><main id="app"><div id="codebg" aria-hidden="true"></div><div id="bars"></div><div id="paused">⏸ PAUSED</div><div id="slides"></div>
 <button class="nav l" aria-label="Previous"></button><button class="nav r" aria-label="Next"></button>
 <div id="brandmark" aria-hidden="true">ѕαмкιєℓ.∂єν</div><div id="hint">Tap to continue →</div><button id="music" aria-label="Play music" aria-pressed="false" title="Play music"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button></main>
 <script>
@@ -93,7 +95,7 @@ function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]
 function assignSlugs(){let seen={};S.membersList.forEach(m=>{let b=slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k})}
 function shareUrl(m){return 'https://recap.samkiel.dev/u/'+m.slug}
 function fuzzy(q,name){q=q.toLowerCase();name=name.toLowerCase();if(name.includes(q))return 100-q.length;let i=0,score=0;for(const c of name){if(c===q[i]){score++;i++;if(i===q.length)return score}}return -1}
-function codeBg(){const syms=['</>','{}',';','=>','</','/>','{ }','();','const','dev','<div>','==='];const h=document.getElementById('codebg');h.innerHTML=Array.from({length:34},(_,i)=>`<span style="left:${(i*37)%100}%;top:${(i*53)%100}%;font-size:${16+(i%5)*10}px;animation-delay:${i*.35}s;opacity:${.5+(i%4)*.15}">${esc(syms[i%syms.length])}</span>`).join('')}
+function codeBg(){document.getElementById('codebg').innerHTML=''}
 addEventListener('pointermove',e=>{const h=document.getElementById('codebg');if(h)h.style.transform=`translate(${(e.clientX/innerWidth-.5)*-14}px,${(e.clientY/innerHeight-.5)*-14}px)`});
 function schedule(ms){clearTimeout(timer);timerLeft=ms;timerStart=Date.now();if(idx<window._defs.length-1&&!window._defs[idx].personal&&!paused)timer=setTimeout(()=>go(idx+1),ms)}
 function pauseHold(){if(holding)return;holding=true;paused=true;document.body.classList.add('paused');timerLeft=Math.max(0,timerLeft-(Date.now()-timerStart));clearTimeout(timer)}
@@ -129,8 +131,7 @@ function build(){codeBg();assignSlugs();
    <button class="btn" onclick="go(0)">↺ Replay</button>
    <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.ѕαмкιєℓ.∂єν · made with love & drift phonk 🎶</p>`}
  ];
- const syms2=['</>','{}',';','=>','const','</','/>','{ }','();','<div>','===','dev'];
- const pat=si=>'<div class="bgpattern" aria-hidden="true">'+Array.from({length:26},(_,i)=>`<span style="left:${(i*41+si*13)%98}%;top:${(i*37+si*19)%96}%;font-size:${15+(i%5)*9}px;animation-delay:${(i%9)*.4}s;opacity:${.55+(i%4)*.15}">${esc(syms2[(i+si)%syms2.length])}</span>`).join('')+'</div>';
+ const pat=si=>'<div class="bgpattern" aria-hidden="true"><span style="transform:rotate('+(-8+(si%3)*2)+'deg)">&lt;/&gt;</span></div>';
  const song='<div class="songbg" aria-hidden="true"><div class="n">♪</div><div class="wave">'+[14,26,34,20,30,16,28,22,34,18,26,14].map((h,i)=>`<i style="height:${h}px;animation-delay:${i*.12}s"></i>`).join('')+'</div><div class="t">♫ Drift Phonk</div></div>';
  slidesEl.innerHTML=defs.map((d,si)=>`<section class="slide" style="background:${d.bg}">${pat(si)}${song}${d.html}</section>`).join('');
  barsEl.innerHTML=defs.map(()=>'<i><b></b></i>').join('');
@@ -155,6 +156,7 @@ function routeUser(){const m=location.pathname.match(/^\/u\/([^/]+)/);if(!m)retu
 function go(n){
  const slides=[...document.querySelectorAll('.slide')];idx=Math.max(0,Math.min(slides.length-1,n));
  slides.forEach((s,i)=>{s.style.transform='';s.className=i===idx?'slide on':'slide '+(dir>0?'from-r':'from-l')});
+ document.body.classList.toggle('first-slide',idx===0);
  [...barsEl.children].forEach((b,i)=>{b.className=i<idx?'done':i===idx?'cur':'';b.innerHTML='<b></b>'});
  slides[idx].querySelectorAll('[data-count]').forEach(el=>count(el,+el.dataset.count));
  if(window._defs[idx].rain)rain(slides[idx],window._defs[idx].rain);
