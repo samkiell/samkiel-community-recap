@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-animations-restored">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="recap-build" content="2026-12-31-richdev-nofloat">
 <!--SOCIAL-META-START--><title>ѕαмкιєℓ.∂єν Wrapped 2026</title><meta name="description" content="25,465 messages. 565 people. One community. Your 2026 Wrapped. Check your recap."><link rel="canonical" href="https://recap.samkiel.dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="samkiel.dev Wrapped 2026"><meta property="og:locale" content="en_US"><meta property="og:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta property="og:description" content="25,465 messages. 565 people. One community. Check your recap."><meta property="og:url" content="https://recap.samkiel.dev/"><meta property="og:image" content="https://recap.samkiel.dev/og.png"><meta property="og:image:secure_url" content="https://recap.samkiel.dev/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="samkiel.dev Wrapped 2026, 25,465 messages and 565 people"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ѕαмкιєℓ.∂єν Wrapped 2026"><meta name="twitter:description" content="25,465 messages. 565 people. One community. Check your recap."><meta name="twitter:image" content="https://recap.samkiel.dev/og.png"><meta name="twitter:image:alt" content="samkiel.dev Wrapped 2026 recap card"><!--SOCIAL-META-END--><meta name="theme-color" content="#12002e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wrapped 2026"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none;background:#12002e;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -90,11 +90,9 @@ body.paused #paused{display:block}
 body.personal-active .nav{width:13%}
 .slide.personal{touch-action:pan-y}
 .slide.personal .songbg{display:none}
-@media(prefers-reduced-motion:reduce){.slide,.slide.on>*,#codebg span,.bubble,.bars2 i,.slide>.rain,.slide>.confetti,.slide>.floatsyms span{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on>*,#codebg span,.bubble,.bars2 i,.slide>.rain,.slide>.confetti{animation:none!important;transition:none!important}}
 
-.slide.on>.bgpattern,.slide.on>.songbg,.slide.on>.floatsyms{animation:none}
-.slide>.floatsyms{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.slide>.floatsyms span{position:absolute;font-family:ui-monospace,Menlo,monospace;font-weight:900;color:rgba(255,255,255,.16);animation:drift 12s ease-in-out infinite alternate}
+.slide.on>.bgpattern,.slide.on>.songbg{animation:none}
 .slide>.bgpattern{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .slide>.bgpattern span{position:absolute;right:-24%;bottom:-9%;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:clamp(330px,118vw,560px);line-height:.78;letter-spacing:-.22em;color:rgba(255,255,255,.17);white-space:nowrap;transform:rotate(-8deg);animation:watermarkdrift 16s ease-in-out infinite alternate}
 @keyframes watermarkdrift{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(-6deg) translateY(-16px)}}
@@ -122,7 +120,8 @@ body.personal-active .nav{width:13%}
 <script>
 const fmt=n=>n.toLocaleString('en-US');
 const CHANNEL='https://whatsapp.com/channel/0029VbAhWo3C6Zvf2t4Rne0h';
-const RENAMES={'Samkiel':'samkiel','fwesh💎':'fwesh','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};
+const RENAMES={'Samkiel':'rich dev','fwesh💎':'fwesh','Eke (¤_¤)':'samkiel','SAMKIEL':'samkiel','ѕαмкιєℓ':'samkiel'};
+const SLUG_OVERRIDES={'Samkiel':'richdev','Eke (¤_¤)':'samkiel'};
 function renameAll(o){if(Array.isArray(o))o.forEach(renameAll);else if(o&&typeof o==='object'){if(o.name){if(RENAMES[o.name])o.name=RENAMES[o.name];else{const ph=String(o.name).match(/^\+\d{3}\D*(\d{4})$/);if(ph)o.name=ph[1];else o.name=String(o.name).replace(/\s*·\s*\+\d{3}\D*\d{4}$/,'')}}Object.values(o).forEach(renameAll)}}
 let S,idx=0,timer,timerStart=0,timerLeft=7000,paused=false,dir=1,holdT,holding=false;const SLIDE_MS=7000;
 const slidesEl=document.getElementById('slides'),barsEl=document.getElementById('bars');
@@ -131,7 +130,7 @@ function count(el,to){if(matchMedia('(prefers-reduced-motion: reduce)').matches)
 function rain(host,emojis){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<26;i++){let s=document.createElement('span');s.className='rain';s.textContent=emojis[i%emojis.length];s.style.left=Math.random()*96+'%';s.style.animationDuration=(2.4+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 
 function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
-function assignSlugs(){let seen={};S.membersList.forEach(m=>{if(m.slug){seen[m.slug]=1;return}let b=slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+k).toLowerCase()})}
+function assignSlugs(){let seen={};S.membersList.forEach(m=>{if(m.slug){seen[m.slug]=1;return}let b=SLUG_OVERRIDES[m.name]||slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+(RENAMES[m.name]||'')+' '+k).toLowerCase()})}
 function matchScore(m,v){return Math.max(fuzzy(v,m.name),fuzzy(v,m.search||''),fuzzy(v,m.slug||''))}
 function shareUrl(m){return 'https://recap.samkiel.dev/u/'+m.slug}
 function fuzzy(q,name){q=q.toLowerCase();name=name.toLowerCase();if(name.includes(q))return 100-q.length;let i=0,score=0;for(const c of name){if(c===q[i]){score++;i++;if(i===q.length)return score}}return -1}
@@ -176,8 +175,7 @@ function build(){codeBg();assignSlugs();
    <button class="btn" onclick="trk('replay',{});go(0)">↺ Replay</button>
    <p class="sub" style="font-size:13px;opacity:.85">Credits: ѕαмкιєℓ.∂єν community · recap.ѕαмкιєℓ.∂єν · made with love & drift phonk 🎶</p>`}
  ];
- const SYMS=['{}',';','=>','();','const','===','<div>','dev'];
- const pat=si=>'<div class="bgpattern" aria-hidden="true"><span style="transform:rotate('+(-8+(si%3)*2)+'deg)">&lt;/&gt;</span></div><div class="floatsyms" aria-hidden="true">'+SYMS.map((t,i)=>'<span style="left:'+((i*37+si*13)%92)+'%;top:'+((i*29+si*7)%88)+'%;font-size:'+(15+(i%4)*7)+'px;animation-delay:'+(i*.6)+'s">'+esc(t)+'</span>').join('')+'</div>';
+ const pat=si=>'<div class="bgpattern" aria-hidden="true"><span style="transform:rotate('+(-8+(si%3)*2)+'deg)">&lt;/&gt;</span></div>';
  const song='<div class="songbg" aria-hidden="true"><div class="n">♪</div><div class="wave">'+[14,26,34,20,30,16,28,22,34,18,26,14].map((h,i)=>`<i style="height:${h}px;animation-delay:${(-i*0.175438).toFixed(3)}s"></i>`).join('')+'</div><div class="t">♫ Drift Phonk</div></div>';
  slidesEl.innerHTML=defs.map((d,si)=>`<section class="slide${d.personal?' personal':''}" style="background:${d.bg}">${pat(si)}${song}${d.html}</section>`).join('');
  barsEl.innerHTML=defs.map(()=>'<i><b></b></i>').join('');
