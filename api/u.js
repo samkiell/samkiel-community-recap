@@ -4,6 +4,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 module.exports=(req,res)=>{
  const slug=String((req.query&&req.query.slug)||'').toLowerCase();
  const old=slug.match(/^user-(\d{4})$/); if(old){res.setHeader('location','/u/'+old[1]);return res.status(308).send('')}
+ if(slug==='4825'){res.setHeader('location','/u/richdev');return res.status(308).send('')}
  if(slug==='7494'){res.setHeader('location','/u/fwesh');return res.status(308).send('')}
  if(['eke','samkiel-2','samkiel-3'].includes(slug)){res.setHeader('location','/u/samkiel');return res.status(308).send('')}
  if(false){res.setHeader('location','/u/samkiel');return res.status(308).send('')}

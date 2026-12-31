@@ -130,7 +130,7 @@ function count(el,to){if(matchMedia('(prefers-reduced-motion: reduce)').matches)
 function rain(host,emojis){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<26;i++){let s=document.createElement('span');s.className='rain';s.textContent=emojis[i%emojis.length];s.style.left=Math.random()*96+'%';s.style.animationDuration=(2.4+Math.random()*2.4)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';host.appendChild(s);setTimeout(()=>s.remove(),6500)}}
 
 function slugify(n){let x=String(n).toLowerCase().replace(/\+234[^0-9a-z]*([0-9]{4})/,'$1').normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return x||'member'}
-function assignSlugs(){let seen={};S.membersList.forEach(m=>{if(m.slug){seen[m.slug]=1;return}let b=SLUG_OVERRIDES[m.name]||slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+(RENAMES[m.name]||'')+' '+k+(k==='fwesh'?' 7494 fresh':k==='samkiel'?' eke samkiel ѕαмкιєℓ':'' )).toLowerCase()})}
+function assignSlugs(){let seen={};S.membersList.forEach(m=>{if(m.slug){seen[m.slug]=1;return}let b=SLUG_OVERRIDES[m.name]||slugify(m.name),k=b,i=2;while(seen[k])k=b+'-'+(i++);seen[k]=1;m.slug=k;m.search=(m.name+' '+(RENAMES[m.name]||'')+' '+k+(k==='fwesh'?' 7494 fresh':k==='samkiel'?' eke samkiel ѕαмкιєℓ':k==='richdev'?' rich dev 4825':'' )).toLowerCase()})}
 function matchScore(m,v){return Math.max(fuzzy(v,m.name),fuzzy(v,m.search||''),fuzzy(v,m.slug||''))}
 function shareUrl(m){return 'https://recap.samkiel.dev/u/'+m.slug}
 function fuzzy(q,name){q=q.toLowerCase();name=name.toLowerCase();if(name.includes(q))return 100-q.length;let i=0,score=0;for(const c of name){if(c===q[i]){score++;i++;if(i===q.length)return score}}return -1}
