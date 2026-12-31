@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/u/:slug","destination":"/index.html"}]}
+{"rewrites":[{"source":"/u/:slug","destination":"/api/u?slug=:slug"}],"functions":{"api/u.js":{"includeFiles":"{index.html,stats.json}"}}}
