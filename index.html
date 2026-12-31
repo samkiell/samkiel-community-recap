@@ -429,16 +429,27 @@ function wirePersonal(){
  document.getElementById('go').onclick=()=>{const v=q.value.trim().toLowerCase();const p=S.membersList.find(m=>m.name.toLowerCase().includes(v))||S.membersList.map(m=>[matchScore(m,v),m]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0])[0]?.[1];
   if(p)showPerson(p);else{trk('search',{found:false});document.getElementById('out').innerHTML='<div class="bubble">No match. Try your name or last 4 digits.</div>'}};
 }
-function download(p,rank,pct,btn){
+async function download(p,rank,pct,btn){
+ try{await Promise.all([document.fonts.load('700 120px "Space Grotesk"'),document.fonts.load('900 44px Inter'),document.fonts.load('700 44px Inter')])}catch{}
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
- const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#5b00d6');g.addColorStop(1,'#ff2e88');x.fillStyle=g;x.fillRect(0,0,1080,1350);
- x.fillStyle='#fff';x.font='900 44px Inter';x.fillText('ѕαмкιєℓ.∂єν WRAPPED',70,130);
- x.font='120px "Space Grotesk"';wrap(x,p.name.toUpperCase(),70,300,940,125);
- x.font='190px "Space Grotesk"';x.fillText(fmt(p.count),70,760);
- x.font='900 52px Inter';x.fillText(`messages · rank #${rank} · top ${pct}%`,70,850);
- x.font='700 46px Inter';x.fillText(`${p.activeDays} active days · ${p.media} media`,70,960);
- x.fillText(`${fmt(p.words)} words · peak ${fmtHour(p.peakHour)}`,70,1040);
- x.font='900 48px Inter';x.fillText('recap.ѕαмкιєℓ.∂єν',70,1240);
+ const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+ const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#2b0057');g.addColorStop(.38,'#6d00c2');g.addColorStop(.72,'#d6007f');g.addColorStop(1,'#ff5a3c');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ let glow=x.createRadialGradient(920,120,40,920,120,620);glow.addColorStop(0,'rgba(255,190,70,.55)');glow.addColorStop(1,'rgba(255,190,70,0)');x.fillStyle=glow;x.fillRect(0,0,1080,1350);
+ glow=x.createRadialGradient(80,1240,40,80,1240,640);glow.addColorStop(0,'rgba(70,220,255,.34)');glow.addColorStop(1,'rgba(70,220,255,0)');x.fillStyle=glow;x.fillRect(0,0,1080,1350);
+ x.fillStyle='rgba(255,255,255,.14)';for(let i=0;i<15;i++)for(let j=0;j<19;j++){x.beginPath();x.arc(48+i*72,48+j*72,3,0,7);x.fill()}
+ x.save();x.translate(760,1050);x.rotate(-.12);x.fillStyle='rgba(255,255,255,.13)';x.font='700 560px "Space Grotesk"';x.textAlign='center';x.fillText('</>',0,190);x.restore();x.textAlign='left';
+ x.fillStyle='#fff';x.font='900 43px Inter';x.fillText('ѕαмкιєℓ.∂єν',72,112);
+ x.font='800 30px Inter';x.fillStyle='rgba(255,255,255,.78)';x.fillText('WRAPPED 2026',72,158);
+ const badge=`#${rank} · top ${pct}%`;x.font='900 38px Inter';const bw=x.measureText(badge).width+58;rr(1080-72-bw,66,bw,72,36);x.fillStyle='#fff';x.fill();x.fillStyle='#4b007d';x.fillText(badge,1080-72-bw+29,114);
+ let ns=132;x.font=`700 ${ns}px "Space Grotesk"`;while(x.measureText(p.name).width>936&&ns>58){ns-=6;x.font=`700 ${ns}px "Space Grotesk"`}
+ x.fillStyle='#fff';x.shadowColor='rgba(30,0,60,.35)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillText(p.name,72,330);x.shadowBlur=0;x.shadowOffsetY=0;
+ x.font='700 286px "Space Grotesk"';x.fillText(fmt(p.count),62,650);
+ x.font='900 54px Inter';x.fillText('messages',76,736);
+ x.fillStyle='rgba(255,255,255,.82)';x.font='700 36px Inter';x.fillText('in the community this year',76,788);
+ const tiles=[[fmt(p.activeDays),'active days'],[fmt(p.media),'media sent'],[fmt(p.words),'words typed'],[fmtHour(p.peakHour),'peak hour']];
+ tiles.forEach((t,i)=>{const tx=72+(i%2)*480,ty=830+Math.floor(i/2)*168;rr(tx,ty,456,144,34);x.fillStyle='rgba(255,255,255,.16)';x.fill();x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=2;x.stroke();x.fillStyle='#fff';x.font='700 62px "Space Grotesk"';x.fillText(t[0],tx+34,ty+72);x.font='800 29px Inter';x.fillStyle='rgba(255,255,255,.78)';x.fillText(t[1],tx+34,ty+116)});
+ x.fillStyle='#fff';x.font='900 42px Inter';x.fillText('recap.samkiel.dev',72,1268);
+ x.textAlign='right';x.font='800 32px Inter';x.fillStyle='rgba(255,255,255,.78)';x.fillText('check yours →',1008,1268);x.textAlign='left';
  const filename='[recap.samkiel.dev]_'+String(p.slug).replace(/-/g,'_')+'_wrapped.png';
  const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const done=msg=>{if(btn)btn.textContent=msg};
